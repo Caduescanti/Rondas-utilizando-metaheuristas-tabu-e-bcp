@@ -1,0 +1,839 @@
+
+<!DOCTYPE html><html lang="pt-br"><head><meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>Relatório Operacional SLA</title>
+<style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #eaeff2; padding: 10px 15px; margin: 0; }
+    .header { background: #2c3e50; color: white; padding: 8px; border-radius: 6px; text-align: center; margin-bottom: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    .header h1 { margin: 0; font-size: 16px; text-transform: uppercase; letter-spacing: 1px; }
+    .header p { margin: 2px 0 0 0; font-size: 11px; color: #bdc3c7; }
+    .card { background: white; padding: 10px; border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); margin-bottom: 10px; text-align: center; }
+    .custom-table { width: 100%; border-collapse: collapse; text-align: center; font-size: 12px; }
+    .custom-table thead { background-color: #00cec9; color: white; position: sticky; top: 0; z-index: 10; }
+    .custom-table th, .custom-table td { padding: 8px; border: 1px solid #ddd; }
+    .custom-table tbody tr:nth-of-type(even) { background-color: #f9f9f9; }
+    .custom-table tbody tr:hover { background-color: rgba(0, 206, 201, 0.1); }
+    .table-container { background: white; padding: 10px; border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); overflow-x: auto; height: 80vh; overflow-y: auto; }
+</style></head><body>
+    <div class="header"><h1> DIRETRIZES DE ROTEIRIZAÇÃO (SLA)</h1><p>Sequência Operacional Trecho a Trecho</p></div>
+    <div class="table-container"><table border="1" class="dataframe custom-table">
+  <thead>
+    <tr style="text-align: center;">
+      <th>Viatura</th>
+      <th>Ordem_Visita</th>
+      <th>Zona_SP</th>
+      <th>Filial_Atual</th>
+      <th>Tipo</th>
+      <th>Qtd_Assaltos_Historico</th>
+      <th>Algoritmo_Origem</th>
+      <th>Ir_Para_Filial</th>
+      <th>Distancia_Trecho_KM</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>MOTO 1</td>
+      <td>1</td>
+      <td>Leste</td>
+      <td>204</td>
+      <td>Base Operacional (Abertura)</td>
+      <td>9</td>
+      <td>Pricing Subproblem</td>
+      <td>7392</td>
+      <td>6.69</td>
+    </tr>
+    <tr>
+      <td>MOTO 1</td>
+      <td>2</td>
+      <td>Sul</td>
+      <td>7392</td>
+      <td>Ponto de Passagem</td>
+      <td>6</td>
+      <td>Pricing Subproblem</td>
+      <td>7488</td>
+      <td>3.21</td>
+    </tr>
+    <tr>
+      <td>MOTO 1</td>
+      <td>3</td>
+      <td>Sul</td>
+      <td>7488</td>
+      <td>Ponto de Passagem</td>
+      <td>6</td>
+      <td>Pricing Subproblem</td>
+      <td>216</td>
+      <td>2.23</td>
+    </tr>
+    <tr>
+      <td>MOTO 1</td>
+      <td>4</td>
+      <td>Sul</td>
+      <td>216</td>
+      <td>Ponto de Passagem</td>
+      <td>0</td>
+      <td>Pricing Subproblem</td>
+      <td>543</td>
+      <td>2.87</td>
+    </tr>
+    <tr>
+      <td>MOTO 1</td>
+      <td>5</td>
+      <td>Sul</td>
+      <td>543</td>
+      <td>Ponto de Passagem</td>
+      <td>1</td>
+      <td>Pricing Subproblem</td>
+      <td>896</td>
+      <td>1.20</td>
+    </tr>
+    <tr>
+      <td>MOTO 1</td>
+      <td>6</td>
+      <td>Oeste</td>
+      <td>896</td>
+      <td>Ponto de Passagem</td>
+      <td>2</td>
+      <td>Pricing Subproblem</td>
+      <td>267</td>
+      <td>0.99</td>
+    </tr>
+    <tr>
+      <td>MOTO 1</td>
+      <td>7</td>
+      <td>Oeste</td>
+      <td>267</td>
+      <td>Ponto de Passagem</td>
+      <td>0</td>
+      <td>Pricing Subproblem</td>
+      <td>437</td>
+      <td>3.67</td>
+    </tr>
+    <tr>
+      <td>MOTO 1</td>
+      <td>8</td>
+      <td>Sul</td>
+      <td>437</td>
+      <td>Ponto de Passagem</td>
+      <td>0</td>
+      <td>Pricing Subproblem</td>
+      <td>1199</td>
+      <td>4.24</td>
+    </tr>
+    <tr>
+      <td>MOTO 1</td>
+      <td>9</td>
+      <td>Leste</td>
+      <td>1199</td>
+      <td>Ponto de Passagem</td>
+      <td>1</td>
+      <td>Pricing Subproblem</td>
+      <td>7505</td>
+      <td>2.20</td>
+    </tr>
+    <tr>
+      <td>MOTO 1</td>
+      <td>10</td>
+      <td>Leste</td>
+      <td>7505</td>
+      <td>Ponto de Passagem</td>
+      <td>3</td>
+      <td>Pricing Subproblem</td>
+      <td>7502</td>
+      <td>0.96</td>
+    </tr>
+    <tr>
+      <td>MOTO 1</td>
+      <td>11</td>
+      <td>Leste</td>
+      <td>7502</td>
+      <td>Ponto de Passagem</td>
+      <td>5</td>
+      <td>Pricing Subproblem</td>
+      <td>634</td>
+      <td>2.38</td>
+    </tr>
+    <tr>
+      <td>MOTO 1</td>
+      <td>12</td>
+      <td>Norte</td>
+      <td>634</td>
+      <td>Ponto de Passagem</td>
+      <td>1</td>
+      <td>Pricing Subproblem</td>
+      <td>7503</td>
+      <td>2.21</td>
+    </tr>
+    <tr>
+      <td>MOTO 1</td>
+      <td>13</td>
+      <td>Leste</td>
+      <td>7503</td>
+      <td>Ponto de Passagem</td>
+      <td>1</td>
+      <td>Pricing Subproblem</td>
+      <td>277</td>
+      <td>2.00</td>
+    </tr>
+    <tr>
+      <td>MOTO 1</td>
+      <td>14</td>
+      <td>Centro</td>
+      <td>277</td>
+      <td>Ponto de Passagem</td>
+      <td>1</td>
+      <td>Pricing Subproblem</td>
+      <td>7468</td>
+      <td>1.48</td>
+    </tr>
+    <tr>
+      <td>MOTO 1</td>
+      <td>15</td>
+      <td>Norte</td>
+      <td>7468</td>
+      <td>Ponto de Passagem</td>
+      <td>5</td>
+      <td>Pricing Subproblem</td>
+      <td>7422</td>
+      <td>0.80</td>
+    </tr>
+    <tr>
+      <td>MOTO 1</td>
+      <td>16</td>
+      <td>Leste</td>
+      <td>7422</td>
+      <td>Ponto de Passagem</td>
+      <td>3</td>
+      <td>Pricing Subproblem</td>
+      <td>217</td>
+      <td>3.50</td>
+    </tr>
+    <tr>
+      <td>MOTO 1</td>
+      <td>17</td>
+      <td>Sul</td>
+      <td>217</td>
+      <td>Ponto de Passagem</td>
+      <td>2</td>
+      <td>Pricing Subproblem</td>
+      <td>258</td>
+      <td>5.56</td>
+    </tr>
+    <tr>
+      <td>MOTO 1</td>
+      <td>18</td>
+      <td>Norte</td>
+      <td>258</td>
+      <td>Ponto de Passagem</td>
+      <td>0</td>
+      <td>Pricing Subproblem</td>
+      <td>7428</td>
+      <td>2.36</td>
+    </tr>
+    <tr>
+      <td>MOTO 1</td>
+      <td>19</td>
+      <td>Norte</td>
+      <td>7428</td>
+      <td>Ponto de Passagem</td>
+      <td>0</td>
+      <td>Pricing Subproblem</td>
+      <td>7478</td>
+      <td>6.65</td>
+    </tr>
+    <tr>
+      <td>MOTO 1</td>
+      <td>20</td>
+      <td>Leste</td>
+      <td>7478</td>
+      <td>Ponto de Passagem</td>
+      <td>0</td>
+      <td>Pricing Subproblem</td>
+      <td>1079</td>
+      <td>3.89</td>
+    </tr>
+    <tr>
+      <td>MOTO 1</td>
+      <td>21</td>
+      <td>Leste</td>
+      <td>1079</td>
+      <td>Ponto de Passagem</td>
+      <td>0</td>
+      <td>Pricing Subproblem</td>
+      <td>7477</td>
+      <td>0.53</td>
+    </tr>
+    <tr>
+      <td>MOTO 1</td>
+      <td>22</td>
+      <td>Leste</td>
+      <td>7477</td>
+      <td>Ponto de Passagem</td>
+      <td>1</td>
+      <td>Pricing Subproblem</td>
+      <td>1125</td>
+      <td>1.54</td>
+    </tr>
+    <tr>
+      <td>MOTO 1</td>
+      <td>23</td>
+      <td>Norte</td>
+      <td>1125</td>
+      <td>Ponto de Passagem</td>
+      <td>1</td>
+      <td>Pricing Subproblem</td>
+      <td>7518</td>
+      <td>3.68</td>
+    </tr>
+    <tr>
+      <td>MOTO 1</td>
+      <td>24</td>
+      <td>Norte</td>
+      <td>7518</td>
+      <td>Ponto de Passagem</td>
+      <td>0</td>
+      <td>Pricing Subproblem</td>
+      <td>204</td>
+      <td>12.95</td>
+    </tr>
+    <tr>
+      <td>MOTO 1</td>
+      <td>25</td>
+      <td>Leste</td>
+      <td>204</td>
+      <td>Retorno à Base (Fechamento)</td>
+      <td>9</td>
+      <td>Pricing Subproblem</td>
+      <td>-</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <td>MOTO 2</td>
+      <td>1</td>
+      <td>Sul</td>
+      <td>7459</td>
+      <td>Base Operacional (Abertura)</td>
+      <td>4</td>
+      <td>Pricing Subproblem</td>
+      <td>209</td>
+      <td>0.97</td>
+    </tr>
+    <tr>
+      <td>MOTO 2</td>
+      <td>2</td>
+      <td>Leste</td>
+      <td>209</td>
+      <td>Ponto de Passagem</td>
+      <td>1</td>
+      <td>Pricing Subproblem</td>
+      <td>7496</td>
+      <td>1.29</td>
+    </tr>
+    <tr>
+      <td>MOTO 2</td>
+      <td>3</td>
+      <td>Oeste</td>
+      <td>7496</td>
+      <td>Ponto de Passagem</td>
+      <td>0</td>
+      <td>Pricing Subproblem</td>
+      <td>685</td>
+      <td>0.72</td>
+    </tr>
+    <tr>
+      <td>MOTO 2</td>
+      <td>4</td>
+      <td>Oeste</td>
+      <td>685</td>
+      <td>Ponto de Passagem</td>
+      <td>1</td>
+      <td>Pricing Subproblem</td>
+      <td>214</td>
+      <td>3.61</td>
+    </tr>
+    <tr>
+      <td>MOTO 2</td>
+      <td>5</td>
+      <td>Oeste</td>
+      <td>214</td>
+      <td>Ponto de Passagem</td>
+      <td>2</td>
+      <td>Pricing Subproblem</td>
+      <td>206</td>
+      <td>2.16</td>
+    </tr>
+    <tr>
+      <td>MOTO 2</td>
+      <td>6</td>
+      <td>Oeste</td>
+      <td>206</td>
+      <td>Ponto de Passagem</td>
+      <td>0</td>
+      <td>Pricing Subproblem</td>
+      <td>7465</td>
+      <td>1.24</td>
+    </tr>
+    <tr>
+      <td>MOTO 2</td>
+      <td>7</td>
+      <td>Oeste</td>
+      <td>7465</td>
+      <td>Ponto de Passagem</td>
+      <td>0</td>
+      <td>Pricing Subproblem</td>
+      <td>917</td>
+      <td>1.53</td>
+    </tr>
+    <tr>
+      <td>MOTO 2</td>
+      <td>8</td>
+      <td>Oeste</td>
+      <td>917</td>
+      <td>Ponto de Passagem</td>
+      <td>0</td>
+      <td>Pricing Subproblem</td>
+      <td>227</td>
+      <td>2.46</td>
+    </tr>
+    <tr>
+      <td>MOTO 2</td>
+      <td>9</td>
+      <td>Oeste</td>
+      <td>227</td>
+      <td>Ponto de Passagem</td>
+      <td>0</td>
+      <td>Pricing Subproblem</td>
+      <td>250</td>
+      <td>0.57</td>
+    </tr>
+    <tr>
+      <td>MOTO 2</td>
+      <td>10</td>
+      <td>Centro</td>
+      <td>250</td>
+      <td>Ponto de Passagem</td>
+      <td>0</td>
+      <td>Pricing Subproblem</td>
+      <td>7490</td>
+      <td>3.59</td>
+    </tr>
+    <tr>
+      <td>MOTO 2</td>
+      <td>11</td>
+      <td>Sul</td>
+      <td>7490</td>
+      <td>Ponto de Passagem</td>
+      <td>0</td>
+      <td>Pricing Subproblem</td>
+      <td>7416</td>
+      <td>1.22</td>
+    </tr>
+    <tr>
+      <td>MOTO 2</td>
+      <td>12</td>
+      <td>Sul</td>
+      <td>7416</td>
+      <td>Ponto de Passagem</td>
+      <td>0</td>
+      <td>Pricing Subproblem</td>
+      <td>7393</td>
+      <td>0.37</td>
+    </tr>
+    <tr>
+      <td>MOTO 2</td>
+      <td>13</td>
+      <td>Sul</td>
+      <td>7393</td>
+      <td>Ponto de Passagem</td>
+      <td>2</td>
+      <td>Pricing Subproblem</td>
+      <td>7445</td>
+      <td>1.06</td>
+    </tr>
+    <tr>
+      <td>MOTO 2</td>
+      <td>14</td>
+      <td>Sul</td>
+      <td>7445</td>
+      <td>Ponto de Passagem</td>
+      <td>0</td>
+      <td>Pricing Subproblem</td>
+      <td>7471</td>
+      <td>0.62</td>
+    </tr>
+    <tr>
+      <td>MOTO 2</td>
+      <td>15</td>
+      <td>Sul</td>
+      <td>7471</td>
+      <td>Ponto de Passagem</td>
+      <td>0</td>
+      <td>Pricing Subproblem</td>
+      <td>729</td>
+      <td>0.26</td>
+    </tr>
+    <tr>
+      <td>MOTO 2</td>
+      <td>16</td>
+      <td>Sul</td>
+      <td>729</td>
+      <td>Ponto de Passagem</td>
+      <td>0</td>
+      <td>Pricing Subproblem</td>
+      <td>7519</td>
+      <td>0.99</td>
+    </tr>
+    <tr>
+      <td>MOTO 2</td>
+      <td>17</td>
+      <td>Sul</td>
+      <td>7519</td>
+      <td>Ponto de Passagem</td>
+      <td>1</td>
+      <td>Pricing Subproblem</td>
+      <td>7439</td>
+      <td>0.88</td>
+    </tr>
+    <tr>
+      <td>MOTO 2</td>
+      <td>18</td>
+      <td>Sul</td>
+      <td>7439</td>
+      <td>Ponto de Passagem</td>
+      <td>0</td>
+      <td>Pricing Subproblem</td>
+      <td>7427</td>
+      <td>1.45</td>
+    </tr>
+    <tr>
+      <td>MOTO 2</td>
+      <td>19</td>
+      <td>Sul</td>
+      <td>7427</td>
+      <td>Ponto de Passagem</td>
+      <td>0</td>
+      <td>Pricing Subproblem</td>
+      <td>275</td>
+      <td>2.11</td>
+    </tr>
+    <tr>
+      <td>MOTO 2</td>
+      <td>20</td>
+      <td>Sul</td>
+      <td>275</td>
+      <td>Ponto de Passagem</td>
+      <td>2</td>
+      <td>Pricing Subproblem</td>
+      <td>7394</td>
+      <td>5.69</td>
+    </tr>
+    <tr>
+      <td>MOTO 2</td>
+      <td>21</td>
+      <td>Sul</td>
+      <td>7394</td>
+      <td>Ponto de Passagem</td>
+      <td>0</td>
+      <td>Pricing Subproblem</td>
+      <td>207</td>
+      <td>1.21</td>
+    </tr>
+    <tr>
+      <td>MOTO 2</td>
+      <td>22</td>
+      <td>Sul</td>
+      <td>207</td>
+      <td>Ponto de Passagem</td>
+      <td>0</td>
+      <td>Pricing Subproblem</td>
+      <td>348</td>
+      <td>2.10</td>
+    </tr>
+    <tr>
+      <td>MOTO 2</td>
+      <td>23</td>
+      <td>Sul</td>
+      <td>348</td>
+      <td>Ponto de Passagem</td>
+      <td>0</td>
+      <td>Pricing Subproblem</td>
+      <td>7446</td>
+      <td>2.44</td>
+    </tr>
+    <tr>
+      <td>MOTO 2</td>
+      <td>24</td>
+      <td>Sul</td>
+      <td>7446</td>
+      <td>Ponto de Passagem</td>
+      <td>2</td>
+      <td>Pricing Subproblem</td>
+      <td>475</td>
+      <td>1.88</td>
+    </tr>
+    <tr>
+      <td>MOTO 2</td>
+      <td>25</td>
+      <td>Sul</td>
+      <td>475</td>
+      <td>Ponto de Passagem</td>
+      <td>1</td>
+      <td>Pricing Subproblem</td>
+      <td>7414</td>
+      <td>1.07</td>
+    </tr>
+    <tr>
+      <td>MOTO 2</td>
+      <td>26</td>
+      <td>Sul</td>
+      <td>7414</td>
+      <td>Ponto de Passagem</td>
+      <td>1</td>
+      <td>Pricing Subproblem</td>
+      <td>210</td>
+      <td>3.22</td>
+    </tr>
+    <tr>
+      <td>MOTO 2</td>
+      <td>27</td>
+      <td>Sul</td>
+      <td>210</td>
+      <td>Ponto de Passagem</td>
+      <td>1</td>
+      <td>Pricing Subproblem</td>
+      <td>405</td>
+      <td>4.30</td>
+    </tr>
+    <tr>
+      <td>MOTO 2</td>
+      <td>28</td>
+      <td>Oeste</td>
+      <td>405</td>
+      <td>Ponto de Passagem</td>
+      <td>0</td>
+      <td>Pricing Subproblem</td>
+      <td>919</td>
+      <td>2.29</td>
+    </tr>
+    <tr>
+      <td>MOTO 2</td>
+      <td>29</td>
+      <td>Oeste</td>
+      <td>919</td>
+      <td>Ponto de Passagem</td>
+      <td>0</td>
+      <td>Pricing Subproblem</td>
+      <td>1062</td>
+      <td>2.70</td>
+    </tr>
+    <tr>
+      <td>MOTO 2</td>
+      <td>30</td>
+      <td>Oeste</td>
+      <td>1062</td>
+      <td>Ponto de Passagem</td>
+      <td>3</td>
+      <td>Pricing Subproblem</td>
+      <td>7486</td>
+      <td>4.19</td>
+    </tr>
+    <tr>
+      <td>MOTO 2</td>
+      <td>31</td>
+      <td>Sul</td>
+      <td>7486</td>
+      <td>Ponto de Passagem</td>
+      <td>0</td>
+      <td>Pricing Subproblem</td>
+      <td>7459</td>
+      <td>2.76</td>
+    </tr>
+    <tr>
+      <td>MOTO 2</td>
+      <td>32</td>
+      <td>Sul</td>
+      <td>7459</td>
+      <td>Retorno à Base (Fechamento)</td>
+      <td>4</td>
+      <td>Pricing Subproblem</td>
+      <td>-</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <td>MOTO 3</td>
+      <td>1</td>
+      <td>Leste</td>
+      <td>211</td>
+      <td>Base Operacional (Abertura)</td>
+      <td>5</td>
+      <td>Tabu (Coluna Base)</td>
+      <td>474</td>
+      <td>12.53</td>
+    </tr>
+    <tr>
+      <td>MOTO 3</td>
+      <td>2</td>
+      <td>Oeste</td>
+      <td>474</td>
+      <td>Ponto de Passagem</td>
+      <td>4</td>
+      <td>Tabu (Coluna Base)</td>
+      <td>418</td>
+      <td>0.43</td>
+    </tr>
+    <tr>
+      <td>MOTO 3</td>
+      <td>3</td>
+      <td>Norte</td>
+      <td>418</td>
+      <td>Ponto de Passagem</td>
+      <td>4</td>
+      <td>Tabu (Coluna Base)</td>
+      <td>490</td>
+      <td>8.21</td>
+    </tr>
+    <tr>
+      <td>MOTO 3</td>
+      <td>4</td>
+      <td>Norte</td>
+      <td>490</td>
+      <td>Ponto de Passagem</td>
+      <td>0</td>
+      <td>Tabu (Coluna Base)</td>
+      <td>211</td>
+      <td>21.11</td>
+    </tr>
+    <tr>
+      <td>MOTO 3</td>
+      <td>5</td>
+      <td>Leste</td>
+      <td>211</td>
+      <td>Retorno à Base (Fechamento)</td>
+      <td>5</td>
+      <td>Tabu (Coluna Base)</td>
+      <td>-</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <td>MOTO 4</td>
+      <td>1</td>
+      <td>Sul</td>
+      <td>1182</td>
+      <td>Base Operacional (Abertura)</td>
+      <td>5</td>
+      <td>Tabu (Coluna Base)</td>
+      <td>7479</td>
+      <td>3.92</td>
+    </tr>
+    <tr>
+      <td>MOTO 4</td>
+      <td>2</td>
+      <td>Leste</td>
+      <td>7479</td>
+      <td>Ponto de Passagem</td>
+      <td>2</td>
+      <td>Tabu (Coluna Base)</td>
+      <td>218</td>
+      <td>4.26</td>
+    </tr>
+    <tr>
+      <td>MOTO 4</td>
+      <td>3</td>
+      <td>Sul</td>
+      <td>218</td>
+      <td>Ponto de Passagem</td>
+      <td>1</td>
+      <td>Tabu (Coluna Base)</td>
+      <td>225</td>
+      <td>1.31</td>
+    </tr>
+    <tr>
+      <td>MOTO 4</td>
+      <td>4</td>
+      <td>Sul</td>
+      <td>225</td>
+      <td>Ponto de Passagem</td>
+      <td>0</td>
+      <td>Tabu (Coluna Base)</td>
+      <td>452</td>
+      <td>1.91</td>
+    </tr>
+    <tr>
+      <td>MOTO 4</td>
+      <td>5</td>
+      <td>Sul</td>
+      <td>452</td>
+      <td>Ponto de Passagem</td>
+      <td>0</td>
+      <td>Tabu (Coluna Base)</td>
+      <td>7526</td>
+      <td>2.77</td>
+    </tr>
+    <tr>
+      <td>MOTO 4</td>
+      <td>6</td>
+      <td>Sul</td>
+      <td>7526</td>
+      <td>Ponto de Passagem</td>
+      <td>0</td>
+      <td>Tabu (Coluna Base)</td>
+      <td>982</td>
+      <td>1.13</td>
+    </tr>
+    <tr>
+      <td>MOTO 4</td>
+      <td>7</td>
+      <td>Sul</td>
+      <td>982</td>
+      <td>Ponto de Passagem</td>
+      <td>4</td>
+      <td>Tabu (Coluna Base)</td>
+      <td>7457</td>
+      <td>4.08</td>
+    </tr>
+    <tr>
+      <td>MOTO 4</td>
+      <td>8</td>
+      <td>Norte</td>
+      <td>7457</td>
+      <td>Ponto de Passagem</td>
+      <td>2</td>
+      <td>Tabu (Coluna Base)</td>
+      <td>502</td>
+      <td>4.15</td>
+    </tr>
+    <tr>
+      <td>MOTO 4</td>
+      <td>9</td>
+      <td>Norte</td>
+      <td>502</td>
+      <td>Ponto de Passagem</td>
+      <td>0</td>
+      <td>Tabu (Coluna Base)</td>
+      <td>1347</td>
+      <td>20.45</td>
+    </tr>
+    <tr>
+      <td>MOTO 4</td>
+      <td>10</td>
+      <td>Sul</td>
+      <td>1347</td>
+      <td>Ponto de Passagem</td>
+      <td>0</td>
+      <td>Tabu (Coluna Base)</td>
+      <td>1182</td>
+      <td>14.26</td>
+    </tr>
+    <tr>
+      <td>MOTO 4</td>
+      <td>11</td>
+      <td>Sul</td>
+      <td>1182</td>
+      <td>Retorno à Base (Fechamento)</td>
+      <td>5</td>
+      <td>Tabu (Coluna Base)</td>
+      <td>-</td>
+      <td>0.00</td>
+    </tr>
+  </tbody>
+</table></div>
+</body></html>

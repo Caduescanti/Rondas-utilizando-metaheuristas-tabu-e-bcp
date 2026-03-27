@@ -1,0 +1,2615 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_6c13d95865d776fc96794600dbfeaa7b {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+    <div style="position: fixed; bottom: 30px; left: 30px; z-index:9999; font-size:12px; background:white; padding:10px; border-radius:5px; border:1px solid grey;">
+        <b>Legenda Mapa</b><br>
+        <i style="background:#FF0000; width:10px; height:10px; display:inline-block;"></i> Loja Roubada<br>
+        <i style="background:#00D4FF; width:10px; height:10px; display:inline-block;"></i> Loja Segura<br>
+    </div>
+    
+    
+            <div class="folium-map" id="map_6c13d95865d776fc96794600dbfeaa7b" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_6c13d95865d776fc96794600dbfeaa7b = L.map(
+                "map_6c13d95865d776fc96794600dbfeaa7b",
+                {
+                    center: [-23.5505, -46.6333],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 11,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_85bd0667e1bf3c6e0820cc995459d158 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_85bd0667e1bf3c6e0820cc995459d158.addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var polygon_2f123e5022f0a928ae6d90836d952d11 = L.polygon(
+                [[-23.5928, -46.546], [-23.7566, -46.7074], [-23.5263, -46.732], [-23.5213, -46.7119], [-23.5246, -46.5477]],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FA4B4B", "fillOpacity": 0.1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+        var popup_9c3f402b2f7f17cfc7a9cbc3cefcbb03 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2cddb30da45c58e904a2045c03ba14da = $(`<div id="html_2cddb30da45c58e904a2045c03ba14da" style="width: 100.0%; height: 100.0%;">Zona Sul</div>`)[0];
+                popup_9c3f402b2f7f17cfc7a9cbc3cefcbb03.setContent(html_2cddb30da45c58e904a2045c03ba14da);
+            
+        
+
+        polygon_2f123e5022f0a928ae6d90836d952d11.bindPopup(popup_9c3f402b2f7f17cfc7a9cbc3cefcbb03)
+        ;
+
+        
+    
+    
+            var polygon_e3a5267d33ebf4bfc58d34a2b852296f = L.polygon(
+                [[-23.614, -46.5036], [-23.6495, -46.6703], [-23.5214, -46.7046], [-23.4817, -46.6219], [-23.4835, -46.6184], [-23.5467, -46.5413]],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#640404", "fillOpacity": 0.1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+        var popup_4133e733dd0dbf06f6fec56202e2a197 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f10c55707ae88846515b3a999c53e0d1 = $(`<div id="html_f10c55707ae88846515b3a999c53e0d1" style="width: 100.0%; height: 100.0%;">Zona Leste</div>`)[0];
+                popup_4133e733dd0dbf06f6fec56202e2a197.setContent(html_f10c55707ae88846515b3a999c53e0d1);
+            
+        
+
+        polygon_e3a5267d33ebf4bfc58d34a2b852296f.bindPopup(popup_4133e733dd0dbf06f6fec56202e2a197)
+        ;
+
+        
+    
+    
+            var polygon_2690c36d80dc047b71fdbf75c3efc6ca = L.polygon(
+                [[-23.4662, -46.5841], [-23.4846, -46.4297], [-23.5366, -46.4546], [-23.635, -46.7355], [-23.6253, -46.765], [-23.48, -46.6074]],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00C8E2", "fillOpacity": 0.1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+        var popup_c546e1063412f3ea23e9422c27470518 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8da67b5d5ac6657db3a817be4c45aa46 = $(`<div id="html_8da67b5d5ac6657db3a817be4c45aa46" style="width: 100.0%; height: 100.0%;">Zona Norte</div>`)[0];
+                popup_c546e1063412f3ea23e9422c27470518.setContent(html_8da67b5d5ac6657db3a817be4c45aa46);
+            
+        
+
+        polygon_2690c36d80dc047b71fdbf75c3efc6ca.bindPopup(popup_c546e1063412f3ea23e9422c27470518)
+        ;
+
+        
+    
+    
+            var polygon_cd3e753170526cfc68792b45e3c5231b = L.polygon(
+                [[-23.53955, -46.45515], [-23.6024, -46.6144], [-23.577, -46.7415], [-23.5684, -46.756], [-23.551, -46.7485], [-23.5259, -46.6962], [-23.5248, -46.6909]],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#08016B", "fillOpacity": 0.1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+        var popup_115713ca6e9122651cc10e4a8d116727 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8a3ebe957636e42d07e207dc1e37c3e4 = $(`<div id="html_8a3ebe957636e42d07e207dc1e37c3e4" style="width: 100.0%; height: 100.0%;">Zona Oeste</div>`)[0];
+                popup_115713ca6e9122651cc10e4a8d116727.setContent(html_8a3ebe957636e42d07e207dc1e37c3e4);
+            
+        
+
+        polygon_cd3e753170526cfc68792b45e3c5231b.bindPopup(popup_115713ca6e9122651cc10e4a8d116727)
+        ;
+
+        
+    
+    
+            var marker_520a4f825bbfeb1846efb5d54a8c20c6 = L.marker(
+                [-23.5467, -46.5413],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_fb3bf347799ea307140a3a2f4cbbc2fa = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#FF0000\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_46acb36d10b43738e3397f0728368df4 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_4d67d423b726ad5c5f376f672183d900 = $(`<div id="html_4d67d423b726ad5c5f376f672183d900" style="width: 100.0%; height: 100.0%;"><b>Filial: 204</b><br>Zona: Leste<br>Perda: R$ 70,186.92</div>`)[0];
+                popup_46acb36d10b43738e3397f0728368df4.setContent(html_4d67d423b726ad5c5f376f672183d900);
+            
+        
+
+        marker_520a4f825bbfeb1846efb5d54a8c20c6.bindPopup(popup_46acb36d10b43738e3397f0728368df4)
+        ;
+
+        
+    
+    
+                marker_520a4f825bbfeb1846efb5d54a8c20c6.setIcon(div_icon_fb3bf347799ea307140a3a2f4cbbc2fa);
+            
+    
+            var marker_f0171721a644a6132395a808d9b6f8c7 = L.marker(
+                [-23.5214, -46.7046],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_dc1d354c54f74b9951069971b54a7e53 = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#FF0000\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_b7c2e6fab1c5bf84839490d364bcc309 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_f79869dd5b9abd65dd353bf0e40342ac = $(`<div id="html_f79869dd5b9abd65dd353bf0e40342ac" style="width: 100.0%; height: 100.0%;"><b>Filial: 209</b><br>Zona: Leste<br>Perda: R$ 7.87</div>`)[0];
+                popup_b7c2e6fab1c5bf84839490d364bcc309.setContent(html_f79869dd5b9abd65dd353bf0e40342ac);
+            
+        
+
+        marker_f0171721a644a6132395a808d9b6f8c7.bindPopup(popup_b7c2e6fab1c5bf84839490d364bcc309)
+        ;
+
+        
+    
+    
+                marker_f0171721a644a6132395a808d9b6f8c7.setIcon(div_icon_dc1d354c54f74b9951069971b54a7e53);
+            
+    
+            var marker_b2bc857083ae6951fa23a7ef001eccae = L.marker(
+                [-23.5706, -46.7098],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_8e179eb90fe17597bc862954880c01fe = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#FF0000\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_b23f6982ea54f199426ff75d62553cf1 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_99c7fa4e3ca266439850a8d9f0c00fb8 = $(`<div id="html_99c7fa4e3ca266439850a8d9f0c00fb8" style="width: 100.0%; height: 100.0%;"><b>Filial: 210</b><br>Zona: Sul<br>Perda: R$ 9,423.51</div>`)[0];
+                popup_b23f6982ea54f199426ff75d62553cf1.setContent(html_99c7fa4e3ca266439850a8d9f0c00fb8);
+            
+        
+
+        marker_b2bc857083ae6951fa23a7ef001eccae.bindPopup(popup_b23f6982ea54f199426ff75d62553cf1)
+        ;
+
+        
+    
+    
+                marker_b2bc857083ae6951fa23a7ef001eccae.setIcon(div_icon_8e179eb90fe17597bc862954880c01fe);
+            
+    
+            var marker_5a3f8eb7b7f07ad8d4cbfd29f496afc4 = L.marker(
+                [-23.614, -46.5036],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_e7ebf1b4e10ad436d341f7e6507ab824 = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#FF0000\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_a47810c7aec11f9b4f643b05a0c68ec5 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_7673738c41434501ba28ff44346a443d = $(`<div id="html_7673738c41434501ba28ff44346a443d" style="width: 100.0%; height: 100.0%;"><b>Filial: 211</b><br>Zona: Leste<br>Perda: R$ 66,909.24</div>`)[0];
+                popup_a47810c7aec11f9b4f643b05a0c68ec5.setContent(html_7673738c41434501ba28ff44346a443d);
+            
+        
+
+        marker_5a3f8eb7b7f07ad8d4cbfd29f496afc4.bindPopup(popup_a47810c7aec11f9b4f643b05a0c68ec5)
+        ;
+
+        
+    
+    
+                marker_5a3f8eb7b7f07ad8d4cbfd29f496afc4.setIcon(div_icon_e7ebf1b4e10ad436d341f7e6507ab824);
+            
+    
+            var marker_3da0acc1792a14e4385416246b2058c4 = L.marker(
+                [-23.5343, -46.6657],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_1eaa9580c616319f9b061eb802fef092 = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#FF0000\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_921ceed499b5d0e11f0d5cd636024bbf = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_741cb568399bfcde928c5c7e4da566e4 = $(`<div id="html_741cb568399bfcde928c5c7e4da566e4" style="width: 100.0%; height: 100.0%;"><b>Filial: 214</b><br>Zona: Oeste<br>Perda: R$ 5,189.87</div>`)[0];
+                popup_921ceed499b5d0e11f0d5cd636024bbf.setContent(html_741cb568399bfcde928c5c7e4da566e4);
+            
+        
+
+        marker_3da0acc1792a14e4385416246b2058c4.bindPopup(popup_921ceed499b5d0e11f0d5cd636024bbf)
+        ;
+
+        
+    
+    
+                marker_3da0acc1792a14e4385416246b2058c4.setIcon(div_icon_1eaa9580c616319f9b061eb802fef092);
+            
+    
+            var marker_4464272124eb2c966b3e8d3bbac0d4a0 = L.marker(
+                [-23.5246, -46.5477],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_6bb1b8a85131879f8939e04046bd26fc = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#FF0000\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_5e1bfa975f63ec7b1f54eebda3801792 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_37c41a56a8ddb4ebab005bfa55b75ddd = $(`<div id="html_37c41a56a8ddb4ebab005bfa55b75ddd" style="width: 100.0%; height: 100.0%;"><b>Filial: 217</b><br>Zona: Sul<br>Perda: R$ 9,825.30</div>`)[0];
+                popup_5e1bfa975f63ec7b1f54eebda3801792.setContent(html_37c41a56a8ddb4ebab005bfa55b75ddd);
+            
+        
+
+        marker_4464272124eb2c966b3e8d3bbac0d4a0.bindPopup(popup_5e1bfa975f63ec7b1f54eebda3801792)
+        ;
+
+        
+    
+    
+                marker_4464272124eb2c966b3e8d3bbac0d4a0.setIcon(div_icon_6bb1b8a85131879f8939e04046bd26fc);
+            
+    
+            var marker_06de0c6c68fc6521550d1ac607e47c18 = L.marker(
+                [-23.6202, -46.6739],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_1f7002d2f81abbda90525cbe6e9723b5 = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#FF0000\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_550304ec30eaee879bec17000f371c06 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_1c34a9ddb844394546021ebec4a689be = $(`<div id="html_1c34a9ddb844394546021ebec4a689be" style="width: 100.0%; height: 100.0%;"><b>Filial: 218</b><br>Zona: Sul<br>Perda: R$ 17,726.55</div>`)[0];
+                popup_550304ec30eaee879bec17000f371c06.setContent(html_1c34a9ddb844394546021ebec4a689be);
+            
+        
+
+        marker_06de0c6c68fc6521550d1ac607e47c18.bindPopup(popup_550304ec30eaee879bec17000f371c06)
+        ;
+
+        
+    
+    
+                marker_06de0c6c68fc6521550d1ac607e47c18.setIcon(div_icon_1f7002d2f81abbda90525cbe6e9723b5);
+            
+    
+            var marker_d5692313f7943d363cc4ad191ac5f7c7 = L.marker(
+                [-23.5668, -46.6648],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_3a76658080883c60144a8b4b7bc607e6 = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#FF0000\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_16ed377f7b4967534031795a7e805efe = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_051df26540a8aaf10f0e5d8da0c7db15 = $(`<div id="html_051df26540a8aaf10f0e5d8da0c7db15" style="width: 100.0%; height: 100.0%;"><b>Filial: 275</b><br>Zona: Sul<br>Perda: R$ 9,806.75</div>`)[0];
+                popup_16ed377f7b4967534031795a7e805efe.setContent(html_051df26540a8aaf10f0e5d8da0c7db15);
+            
+        
+
+        marker_d5692313f7943d363cc4ad191ac5f7c7.bindPopup(popup_16ed377f7b4967534031795a7e805efe)
+        ;
+
+        
+    
+    
+                marker_d5692313f7943d363cc4ad191ac5f7c7.setIcon(div_icon_3a76658080883c60144a8b4b7bc607e6);
+            
+    
+            var marker_3bb102014ba703c8bb7cec5e9888c280 = L.marker(
+                [-23.5491, -46.568],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_e227266781f3d18db31a112ceaad11c4 = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#FF0000\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_f88cf7d27fb57cc0c8efea1c6ddb8138 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_4f9cc51bda0ae4012bda02abfbf8c874 = $(`<div id="html_4f9cc51bda0ae4012bda02abfbf8c874" style="width: 100.0%; height: 100.0%;"><b>Filial: 277</b><br>Zona: Centro<br>Perda: R$ 34,878.36</div>`)[0];
+                popup_f88cf7d27fb57cc0c8efea1c6ddb8138.setContent(html_4f9cc51bda0ae4012bda02abfbf8c874);
+            
+        
+
+        marker_3bb102014ba703c8bb7cec5e9888c280.bindPopup(popup_f88cf7d27fb57cc0c8efea1c6ddb8138)
+        ;
+
+        
+    
+    
+                marker_3bb102014ba703c8bb7cec5e9888c280.setIcon(div_icon_e227266781f3d18db31a112ceaad11c4);
+            
+    
+            var marker_9890d8d6bae50392122ac97895ed5ea6 = L.marker(
+                [-23.5366, -46.4546],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_72505b35d6d106cc1a9d6b1f521dbf45 = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#FF0000\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_4f61b0ba4f96edbba711f7d24c6050a8 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_dfb87c517c6b602214352d0679820615 = $(`<div id="html_dfb87c517c6b602214352d0679820615" style="width: 100.0%; height: 100.0%;"><b>Filial: 418</b><br>Zona: Norte<br>Perda: R$ 10,573.64</div>`)[0];
+                popup_4f61b0ba4f96edbba711f7d24c6050a8.setContent(html_dfb87c517c6b602214352d0679820615);
+            
+        
+
+        marker_9890d8d6bae50392122ac97895ed5ea6.bindPopup(popup_4f61b0ba4f96edbba711f7d24c6050a8)
+        ;
+
+        
+    
+    
+                marker_9890d8d6bae50392122ac97895ed5ea6.setIcon(div_icon_72505b35d6d106cc1a9d6b1f521dbf45);
+            
+    
+            var marker_2a39d5b516c65d27a8171ccd738a7d10 = L.marker(
+                [-23.53955, -46.45515],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_84515f528cd204ac76f7614ffa7b495a = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#FF0000\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_63d5f015e7fe9f69fafcf27305d07807 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_6cff8b3a3f9857845d26f125a5d2c6b7 = $(`<div id="html_6cff8b3a3f9857845d26f125a5d2c6b7" style="width: 100.0%; height: 100.0%;"><b>Filial: 474</b><br>Zona: Oeste<br>Perda: R$ 17,991.61</div>`)[0];
+                popup_63d5f015e7fe9f69fafcf27305d07807.setContent(html_6cff8b3a3f9857845d26f125a5d2c6b7);
+            
+        
+
+        marker_2a39d5b516c65d27a8171ccd738a7d10.bindPopup(popup_63d5f015e7fe9f69fafcf27305d07807)
+        ;
+
+        
+    
+    
+                marker_2a39d5b516c65d27a8171ccd738a7d10.setIcon(div_icon_84515f528cd204ac76f7614ffa7b495a);
+            
+    
+            var marker_908ff0e59b9fa144fe6c10fb065c5126 = L.marker(
+                [-23.5679, -46.693],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_9cd236049c3e7f77aa0e8d3f8e25169d = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#FF0000\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_ae60a25d3868a462079c28f36c50e9b6 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_1dae3d37b7b60dbe688b6215e748ce56 = $(`<div id="html_1dae3d37b7b60dbe688b6215e748ce56" style="width: 100.0%; height: 100.0%;"><b>Filial: 475</b><br>Zona: Sul<br>Perda: R$ 22,810.00</div>`)[0];
+                popup_ae60a25d3868a462079c28f36c50e9b6.setContent(html_1dae3d37b7b60dbe688b6215e748ce56);
+            
+        
+
+        marker_908ff0e59b9fa144fe6c10fb065c5126.bindPopup(popup_ae60a25d3868a462079c28f36c50e9b6)
+        ;
+
+        
+    
+    
+                marker_908ff0e59b9fa144fe6c10fb065c5126.setIcon(div_icon_9cd236049c3e7f77aa0e8d3f8e25169d);
+            
+    
+            var marker_a569b2dafd8b54d4faa5586ba2f9258c = L.marker(
+                [-23.5953, -46.601],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_01bf9bd75c3ad45c06c1745a1458f6b4 = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#FF0000\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_9784086632841059d492a316b1583546 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_c39992badf570dd8225131be677032d4 = $(`<div id="html_c39992badf570dd8225131be677032d4" style="width: 100.0%; height: 100.0%;"><b>Filial: 543</b><br>Zona: Sul<br>Perda: R$ 4,116.48</div>`)[0];
+                popup_9784086632841059d492a316b1583546.setContent(html_c39992badf570dd8225131be677032d4);
+            
+        
+
+        marker_a569b2dafd8b54d4faa5586ba2f9258c.bindPopup(popup_9784086632841059d492a316b1583546)
+        ;
+
+        
+    
+    
+                marker_a569b2dafd8b54d4faa5586ba2f9258c.setIcon(div_icon_01bf9bd75c3ad45c06c1745a1458f6b4);
+            
+    
+            var marker_d3cdea685e04a8eddca39c983f451eac = L.marker(
+                [-23.5406, -46.5915],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_d5295e237f7f64060b6e8a439650b1fb = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#FF0000\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_35d4e195a305c21907f2dfe586fb0283 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_d6bb8bacd1fc46a455e2c205e4695cb4 = $(`<div id="html_d6bb8bacd1fc46a455e2c205e4695cb4" style="width: 100.0%; height: 100.0%;"><b>Filial: 634</b><br>Zona: Norte<br>Perda: R$ 16,035.96</div>`)[0];
+                popup_35d4e195a305c21907f2dfe586fb0283.setContent(html_d6bb8bacd1fc46a455e2c205e4695cb4);
+            
+        
+
+        marker_d3cdea685e04a8eddca39c983f451eac.bindPopup(popup_35d4e195a305c21907f2dfe586fb0283)
+        ;
+
+        
+    
+    
+                marker_d3cdea685e04a8eddca39c983f451eac.setIcon(div_icon_d5295e237f7f64060b6e8a439650b1fb);
+            
+    
+            var marker_2094adbcc01eb125c5ae04e72450fffb = L.marker(
+                [-23.5248, -46.6909],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_075aa544993ed8c5e29b1cce1dd54b39 = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#FF0000\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_fe8eb46137c7c83519f291ed4240e876 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_1b6674712c873f3f98fa3ef2d8483b90 = $(`<div id="html_1b6674712c873f3f98fa3ef2d8483b90" style="width: 100.0%; height: 100.0%;"><b>Filial: 685</b><br>Zona: Oeste<br>Perda: R$ 10,480.74</div>`)[0];
+                popup_fe8eb46137c7c83519f291ed4240e876.setContent(html_1b6674712c873f3f98fa3ef2d8483b90);
+            
+        
+
+        marker_2094adbcc01eb125c5ae04e72450fffb.bindPopup(popup_fe8eb46137c7c83519f291ed4240e876)
+        ;
+
+        
+    
+    
+                marker_2094adbcc01eb125c5ae04e72450fffb.setIcon(div_icon_075aa544993ed8c5e29b1cce1dd54b39);
+            
+    
+            var marker_8b03a2d96ec8985ee89d47adb079280e = L.marker(
+                [-23.5969, -46.6099],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_d6264df32fc3b5cf1b6941345077dd8e = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#FF0000\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_5f9662974457df6f7b377499eb25048a = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_65331f053b30543fa0980862e40c29c2 = $(`<div id="html_65331f053b30543fa0980862e40c29c2" style="width: 100.0%; height: 100.0%;"><b>Filial: 896</b><br>Zona: Oeste<br>Perda: R$ 39,014.39</div>`)[0];
+                popup_5f9662974457df6f7b377499eb25048a.setContent(html_65331f053b30543fa0980862e40c29c2);
+            
+        
+
+        marker_8b03a2d96ec8985ee89d47adb079280e.bindPopup(popup_5f9662974457df6f7b377499eb25048a)
+        ;
+
+        
+    
+    
+                marker_8b03a2d96ec8985ee89d47adb079280e.setIcon(div_icon_d6264df32fc3b5cf1b6941345077dd8e);
+            
+    
+            var marker_f02a7c4cdca5a989db64eab860a62045 = L.marker(
+                [-23.6318, -46.7049],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_f9b6a218dfb02e5f018a428914452cf2 = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#FF0000\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_99cde42d36aac8b42e442de60a6974b9 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_75019f527fec2d4c8e4624753c94d5b1 = $(`<div id="html_75019f527fec2d4c8e4624753c94d5b1" style="width: 100.0%; height: 100.0%;"><b>Filial: 982</b><br>Zona: Sul<br>Perda: R$ 63,399.30</div>`)[0];
+                popup_99cde42d36aac8b42e442de60a6974b9.setContent(html_75019f527fec2d4c8e4624753c94d5b1);
+            
+        
+
+        marker_f02a7c4cdca5a989db64eab860a62045.bindPopup(popup_99cde42d36aac8b42e442de60a6974b9)
+        ;
+
+        
+    
+    
+                marker_f02a7c4cdca5a989db64eab860a62045.setIcon(div_icon_f9b6a218dfb02e5f018a428914452cf2);
+            
+    
+            var marker_997d7b9f34cf5a60aae67f0043a4e2e5 = L.marker(
+                [-23.551, -46.7485],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_c4e1e184f284c36695b403f4d9f3d88c = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#FF0000\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_2f859aa8d5d245453551170cebd481dd = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_a245f58831e71db49d5393390dc79f07 = $(`<div id="html_a245f58831e71db49d5393390dc79f07" style="width: 100.0%; height: 100.0%;"><b>Filial: 1062</b><br>Zona: Oeste<br>Perda: R$ 53,971.93</div>`)[0];
+                popup_2f859aa8d5d245453551170cebd481dd.setContent(html_a245f58831e71db49d5393390dc79f07);
+            
+        
+
+        marker_997d7b9f34cf5a60aae67f0043a4e2e5.bindPopup(popup_2f859aa8d5d245453551170cebd481dd)
+        ;
+
+        
+    
+    
+                marker_997d7b9f34cf5a60aae67f0043a4e2e5.setIcon(div_icon_c4e1e184f284c36695b403f4d9f3d88c);
+            
+    
+            var marker_8bcaebc67747b021871b7457721c08da = L.marker(
+                [-23.48, -46.6074],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_380082a5d7f89417ad2e7e3fef823324 = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#FF0000\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_86b8141a9cdcf6b340841905ea5dffc3 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_c97b6877b2a38ae375f8d60f64e0aa59 = $(`<div id="html_c97b6877b2a38ae375f8d60f64e0aa59" style="width: 100.0%; height: 100.0%;"><b>Filial: 1125</b><br>Zona: Norte<br>Perda: R$ 18,035.35</div>`)[0];
+                popup_86b8141a9cdcf6b340841905ea5dffc3.setContent(html_c97b6877b2a38ae375f8d60f64e0aa59);
+            
+        
+
+        marker_8bcaebc67747b021871b7457721c08da.bindPopup(popup_86b8141a9cdcf6b340841905ea5dffc3)
+        ;
+
+        
+    
+    
+                marker_8bcaebc67747b021871b7457721c08da.setIcon(div_icon_380082a5d7f89417ad2e7e3fef823324);
+            
+    
+            var marker_31ecfa0d9da567f008bbafcbcee7dd64 = L.marker(
+                [-23.6583, -46.6983],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_614d696a58306df7d54030e21dbc1108 = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#FF0000\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_801d89d12d6b7ebbf017ae7e63e7276e = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_6920cbd3cdcf6762c79ddde7fb190e6f = $(`<div id="html_6920cbd3cdcf6762c79ddde7fb190e6f" style="width: 100.0%; height: 100.0%;"><b>Filial: 1182</b><br>Zona: Sul<br>Perda: R$ 64,640.83</div>`)[0];
+                popup_801d89d12d6b7ebbf017ae7e63e7276e.setContent(html_6920cbd3cdcf6762c79ddde7fb190e6f);
+            
+        
+
+        marker_31ecfa0d9da567f008bbafcbcee7dd64.bindPopup(popup_801d89d12d6b7ebbf017ae7e63e7276e)
+        ;
+
+        
+    
+    
+                marker_31ecfa0d9da567f008bbafcbcee7dd64.setIcon(div_icon_614d696a58306df7d54030e21dbc1108);
+            
+    
+            var marker_0e2c6e1d87a579aad0cb78922ab720d4 = L.marker(
+                [-23.5549, -46.6048],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_fdcec249e55ca694261db278a5afff1c = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#FF0000\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_d1d14cceee704df2e4046150cec5b4e1 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_b89c03af0bb247ec5240705f7c1bdc23 = $(`<div id="html_b89c03af0bb247ec5240705f7c1bdc23" style="width: 100.0%; height: 100.0%;"><b>Filial: 1199</b><br>Zona: Leste<br>Perda: R$ 9,023.44</div>`)[0];
+                popup_d1d14cceee704df2e4046150cec5b4e1.setContent(html_b89c03af0bb247ec5240705f7c1bdc23);
+            
+        
+
+        marker_0e2c6e1d87a579aad0cb78922ab720d4.bindPopup(popup_d1d14cceee704df2e4046150cec5b4e1)
+        ;
+
+        
+    
+    
+                marker_0e2c6e1d87a579aad0cb78922ab720d4.setIcon(div_icon_fdcec249e55ca694261db278a5afff1c);
+            
+    
+            var marker_5ed9676487525c5ec1a47eef180aff11 = L.marker(
+                [-23.5928, -46.546],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_1a7f6347cff8b4e393c07b707115e23d = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#FF0000\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_7d0a9c673bc3c80aa98c86ce235a8cd9 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_9be3c75d945940115d74e0a8ffd51e9a = $(`<div id="html_9be3c75d945940115d74e0a8ffd51e9a" style="width: 100.0%; height: 100.0%;"><b>Filial: 7392</b><br>Zona: Sul<br>Perda: R$ 47,144.18</div>`)[0];
+                popup_7d0a9c673bc3c80aa98c86ce235a8cd9.setContent(html_9be3c75d945940115d74e0a8ffd51e9a);
+            
+        
+
+        marker_5ed9676487525c5ec1a47eef180aff11.bindPopup(popup_7d0a9c673bc3c80aa98c86ce235a8cd9)
+        ;
+
+        
+    
+    
+                marker_5ed9676487525c5ec1a47eef180aff11.setIcon(div_icon_1a7f6347cff8b4e393c07b707115e23d);
+            
+    
+            var marker_ae2589d77a2e3824a4ca64e39e11a572 = L.marker(
+                [-23.5797, -46.642],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_243b79fc252a9475610c7132c8780b49 = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#FF0000\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_7a9c8b331821e06eb7147e0320e6c17c = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_a15151954311f7668585e1207e0bae48 = $(`<div id="html_a15151954311f7668585e1207e0bae48" style="width: 100.0%; height: 100.0%;"><b>Filial: 7393</b><br>Zona: Sul<br>Perda: R$ 38,801.95</div>`)[0];
+                popup_7a9c8b331821e06eb7147e0320e6c17c.setContent(html_a15151954311f7668585e1207e0bae48);
+            
+        
+
+        marker_ae2589d77a2e3824a4ca64e39e11a572.bindPopup(popup_7a9c8b331821e06eb7147e0320e6c17c)
+        ;
+
+        
+    
+    
+                marker_ae2589d77a2e3824a4ca64e39e11a572.setIcon(div_icon_243b79fc252a9475610c7132c8780b49);
+            
+    
+            var marker_91df28e35e8f1fa64cfb690eb6b1ceef = L.marker(
+                [-23.5631, -46.6869],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_f448a79e599b48ac61bef4797249bbe8 = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#FF0000\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_ed24dfdce47ba2c617225fecc2172edd = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_14c9758b48743def9436f270ad0cc5a7 = $(`<div id="html_14c9758b48743def9436f270ad0cc5a7" style="width: 100.0%; height: 100.0%;"><b>Filial: 7414</b><br>Zona: Sul<br>Perda: R$ 799.05</div>`)[0];
+                popup_ed24dfdce47ba2c617225fecc2172edd.setContent(html_14c9758b48743def9436f270ad0cc5a7);
+            
+        
+
+        marker_91df28e35e8f1fa64cfb690eb6b1ceef.bindPopup(popup_ed24dfdce47ba2c617225fecc2172edd)
+        ;
+
+        
+    
+    
+                marker_91df28e35e8f1fa64cfb690eb6b1ceef.setIcon(div_icon_f448a79e599b48ac61bef4797249bbe8);
+            
+    
+            var marker_9623e0f84a9baeaf09b5524f887e7b49 = L.marker(
+                [-23.5478, -46.5553],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_7caae3ff84bb8cfd3555adbf32a7e7af = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#FF0000\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_e76360a971a68286a2a702c76c7e0181 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_833696669e98fd775f7080b92a27d271 = $(`<div id="html_833696669e98fd775f7080b92a27d271" style="width: 100.0%; height: 100.0%;"><b>Filial: 7422</b><br>Zona: Leste<br>Perda: R$ 6,360.76</div>`)[0];
+                popup_e76360a971a68286a2a702c76c7e0181.setContent(html_833696669e98fd775f7080b92a27d271);
+            
+        
+
+        marker_9623e0f84a9baeaf09b5524f887e7b49.bindPopup(popup_e76360a971a68286a2a702c76c7e0181)
+        ;
+
+        
+    
+    
+                marker_9623e0f84a9baeaf09b5524f887e7b49.setIcon(div_icon_7caae3ff84bb8cfd3555adbf32a7e7af);
+            
+    
+            var marker_f31f77c1d94c4f4e41d3f45c923c702a = L.marker(
+                [-23.5789, -46.6855],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_e2b451d5703c25f7ce467ff3345c8549 = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#FF0000\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_782f5f2a68a7529136c3091719c55892 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_f5e068c125f65f190ae083bc9f429234 = $(`<div id="html_f5e068c125f65f190ae083bc9f429234" style="width: 100.0%; height: 100.0%;"><b>Filial: 7446</b><br>Zona: Sul<br>Perda: R$ 31,659.92</div>`)[0];
+                popup_782f5f2a68a7529136c3091719c55892.setContent(html_f5e068c125f65f190ae083bc9f429234);
+            
+        
+
+        marker_f31f77c1d94c4f4e41d3f45c923c702a.bindPopup(popup_782f5f2a68a7529136c3091719c55892)
+        ;
+
+        
+    
+    
+                marker_f31f77c1d94c4f4e41d3f45c923c702a.setIcon(div_icon_e2b451d5703c25f7ce467ff3345c8549);
+            
+    
+            var marker_c05ea44d82ef540bc95c7fc0fcc4f1d4 = L.marker(
+                [-23.635, -46.7355],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_22674f05ebfce17d2bdad3809be6aef4 = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#FF0000\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_7903f99bbc1fba5c2a8371052eed1721 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_c100b9d37293a3c7410998afa77e27ff = $(`<div id="html_c100b9d37293a3c7410998afa77e27ff" style="width: 100.0%; height: 100.0%;"><b>Filial: 7457</b><br>Zona: Norte<br>Perda: R$ 6,553.68</div>`)[0];
+                popup_7903f99bbc1fba5c2a8371052eed1721.setContent(html_c100b9d37293a3c7410998afa77e27ff);
+            
+        
+
+        marker_c05ea44d82ef540bc95c7fc0fcc4f1d4.bindPopup(popup_7903f99bbc1fba5c2a8371052eed1721)
+        ;
+
+        
+    
+    
+                marker_c05ea44d82ef540bc95c7fc0fcc4f1d4.setIcon(div_icon_22674f05ebfce17d2bdad3809be6aef4);
+            
+    
+            var marker_823b4ad179ecfb1ae2829f2c9506d491 = L.marker(
+                [-23.5213, -46.7119],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_96b3ed07b6651b887999ef03bad10d09 = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#FF0000\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_25fc7448c77477b3ac7375882ca974ee = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_91432510407308c49e1879a6b0246e57 = $(`<div id="html_91432510407308c49e1879a6b0246e57" style="width: 100.0%; height: 100.0%;"><b>Filial: 7459</b><br>Zona: Sul<br>Perda: R$ 46,054.83</div>`)[0];
+                popup_25fc7448c77477b3ac7375882ca974ee.setContent(html_91432510407308c49e1879a6b0246e57);
+            
+        
+
+        marker_823b4ad179ecfb1ae2829f2c9506d491.bindPopup(popup_25fc7448c77477b3ac7375882ca974ee)
+        ;
+
+        
+    
+    
+                marker_823b4ad179ecfb1ae2829f2c9506d491.setIcon(div_icon_96b3ed07b6651b887999ef03bad10d09);
+            
+    
+            var marker_f6c244dffb1a92a2c78ae60c878f8c9b = L.marker(
+                [-23.5433, -46.5588],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_f12b48a7e9b075be2cc255ef2b679a98 = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#FF0000\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_a148d8f79d8f83eb91d0d2128cc7212a = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_1347adf4d6a6b361aa25b763eb198b9d = $(`<div id="html_1347adf4d6a6b361aa25b763eb198b9d" style="width: 100.0%; height: 100.0%;"><b>Filial: 7468</b><br>Zona: Norte<br>Perda: R$ 41,201.88</div>`)[0];
+                popup_a148d8f79d8f83eb91d0d2128cc7212a.setContent(html_1347adf4d6a6b361aa25b763eb198b9d);
+            
+        
+
+        marker_f6c244dffb1a92a2c78ae60c878f8c9b.bindPopup(popup_a148d8f79d8f83eb91d0d2128cc7212a)
+        ;
+
+        
+    
+    
+                marker_f6c244dffb1a92a2c78ae60c878f8c9b.setIcon(div_icon_f12b48a7e9b075be2cc255ef2b679a98);
+            
+    
+            var marker_13eafed77c0ffc49737e28bc5165125e = L.marker(
+                [-23.4835, -46.6184],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_6ef6f84d3fe7582136c60e98ae943b13 = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#FF0000\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_c9934fdde44d06de4a63506c9eb9d267 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_bf1d99aaa3117e6085f1d8219394224e = $(`<div id="html_bf1d99aaa3117e6085f1d8219394224e" style="width: 100.0%; height: 100.0%;"><b>Filial: 7477</b><br>Zona: Leste<br>Perda: R$ 0.00</div>`)[0];
+                popup_c9934fdde44d06de4a63506c9eb9d267.setContent(html_bf1d99aaa3117e6085f1d8219394224e);
+            
+        
+
+        marker_13eafed77c0ffc49737e28bc5165125e.bindPopup(popup_c9934fdde44d06de4a63506c9eb9d267)
+        ;
+
+        
+    
+    
+                marker_13eafed77c0ffc49737e28bc5165125e.setIcon(div_icon_6ef6f84d3fe7582136c60e98ae943b13);
+            
+    
+            var marker_4f2f670be83024caea86519fe169aa44 = L.marker(
+                [-23.6495, -46.6703],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_ec9d265c9aa633c453bdfcc40a512494 = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#FF0000\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_fe4f75f5e4f74fa0aaa7d160979cea57 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_60b430ca0e9b47f317c5bd2efbae28f4 = $(`<div id="html_60b430ca0e9b47f317c5bd2efbae28f4" style="width: 100.0%; height: 100.0%;"><b>Filial: 7479</b><br>Zona: Leste<br>Perda: R$ 29,305.76</div>`)[0];
+                popup_fe4f75f5e4f74fa0aaa7d160979cea57.setContent(html_60b430ca0e9b47f317c5bd2efbae28f4);
+            
+        
+
+        marker_4f2f670be83024caea86519fe169aa44.bindPopup(popup_fe4f75f5e4f74fa0aaa7d160979cea57)
+        ;
+
+        
+    
+    
+                marker_4f2f670be83024caea86519fe169aa44.setIcon(div_icon_ec9d265c9aa633c453bdfcc40a512494);
+            
+    
+            var marker_66467394daa361aea7a1a609ddcb869f = L.marker(
+                [-23.5858, -46.569],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_dac1537c782517198624437e85d7a7c0 = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#FF0000\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_53246d87d3160ea9f74496b5335e5568 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_276a87c3040eaf5d6df62ccc46509bf2 = $(`<div id="html_276a87c3040eaf5d6df62ccc46509bf2" style="width: 100.0%; height: 100.0%;"><b>Filial: 7488</b><br>Zona: Sul<br>Perda: R$ 35,803.96</div>`)[0];
+                popup_53246d87d3160ea9f74496b5335e5568.setContent(html_276a87c3040eaf5d6df62ccc46509bf2);
+            
+        
+
+        marker_66467394daa361aea7a1a609ddcb869f.bindPopup(popup_53246d87d3160ea9f74496b5335e5568)
+        ;
+
+        
+    
+    
+                marker_66467394daa361aea7a1a609ddcb869f.setIcon(div_icon_dac1537c782517198624437e85d7a7c0);
+            
+    
+            var marker_939d7b2a719c92b2436f06d8ba29de14 = L.marker(
+                [-23.557, -46.5928],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_ce09477a577f2a54a7a28ce8975072db = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#FF0000\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_45d796511ef69dc45c7fb6e0aaf53b5d = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_a08652552bcfc70375308a15ac75ecf1 = $(`<div id="html_a08652552bcfc70375308a15ac75ecf1" style="width: 100.0%; height: 100.0%;"><b>Filial: 7502</b><br>Zona: Leste<br>Perda: R$ 53,027.07</div>`)[0];
+                popup_45d796511ef69dc45c7fb6e0aaf53b5d.setContent(html_a08652552bcfc70375308a15ac75ecf1);
+            
+        
+
+        marker_939d7b2a719c92b2436f06d8ba29de14.bindPopup(popup_45d796511ef69dc45c7fb6e0aaf53b5d)
+        ;
+
+        
+    
+    
+                marker_939d7b2a719c92b2436f06d8ba29de14.setIcon(div_icon_ce09477a577f2a54a7a28ce8975072db);
+            
+    
+            var marker_214aa434431b36a0556a8c478e5ed79d = L.marker(
+                [-23.537, -46.5753],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_1fa9b939325634155e843d3d22e6bbd7 = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#FF0000\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_2c53fadbef2cf18f779086b7740f9e3e = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_a4892c9e13831d11f3326e4940021689 = $(`<div id="html_a4892c9e13831d11f3326e4940021689" style="width: 100.0%; height: 100.0%;"><b>Filial: 7503</b><br>Zona: Leste<br>Perda: R$ 17,864.71</div>`)[0];
+                popup_2c53fadbef2cf18f779086b7740f9e3e.setContent(html_a4892c9e13831d11f3326e4940021689);
+            
+        
+
+        marker_214aa434431b36a0556a8c478e5ed79d.bindPopup(popup_2c53fadbef2cf18f779086b7740f9e3e)
+        ;
+
+        
+    
+    
+                marker_214aa434431b36a0556a8c478e5ed79d.setIcon(div_icon_1fa9b939325634155e843d3d22e6bbd7);
+            
+    
+            var marker_b84f735d541347f647428f91421c1e5a = L.marker(
+                [-23.5634, -46.591],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_e271191cf342708180ac271e8c34f59c = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#FF0000\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_ad9f663dd913aca7dab2319eed38a711 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_8292e7e3e4522cdced377e6f74abc1dd = $(`<div id="html_8292e7e3e4522cdced377e6f74abc1dd" style="width: 100.0%; height: 100.0%;"><b>Filial: 7505</b><br>Zona: Leste<br>Perda: R$ 29,418.79</div>`)[0];
+                popup_ad9f663dd913aca7dab2319eed38a711.setContent(html_8292e7e3e4522cdced377e6f74abc1dd);
+            
+        
+
+        marker_b84f735d541347f647428f91421c1e5a.bindPopup(popup_ad9f663dd913aca7dab2319eed38a711)
+        ;
+
+        
+    
+    
+                marker_b84f735d541347f647428f91421c1e5a.setIcon(div_icon_e271191cf342708180ac271e8c34f59c);
+            
+    
+            var marker_9dc61dc50a60463110e7d075c02bb1e0 = L.marker(
+                [-23.5828, -46.649],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_b34d6a3b8f2cafae214dc604808752b9 = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#FF0000\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_bdaff9b43028f04de96bcb83b01a3ca2 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_9873f5b945870cb6bf5727c024c8a6a6 = $(`<div id="html_9873f5b945870cb6bf5727c024c8a6a6" style="width: 100.0%; height: 100.0%;"><b>Filial: 7519</b><br>Zona: Sul<br>Perda: R$ 5,097.37</div>`)[0];
+                popup_bdaff9b43028f04de96bcb83b01a3ca2.setContent(html_9873f5b945870cb6bf5727c024c8a6a6);
+            
+        
+
+        marker_9dc61dc50a60463110e7d075c02bb1e0.bindPopup(popup_bdaff9b43028f04de96bcb83b01a3ca2)
+        ;
+
+        
+    
+    
+                marker_9dc61dc50a60463110e7d075c02bb1e0.setIcon(div_icon_b34d6a3b8f2cafae214dc604808752b9);
+            
+    
+            var marker_d22f95f4060a159a35ec2d0716d33714 = L.marker(
+                [-23.5479, -46.659],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_27c90764cf5f874357d210c075c43e7c = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#00D4FF\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_077dd039ae04b3e32c5c37bad561221e = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_5015af312e74b1791d71a3944cc33a95 = $(`<div id="html_5015af312e74b1791d71a3944cc33a95" style="width: 100.0%; height: 100.0%;"><b>Filial: 206</b><br>Zona: Oeste<br>Perda: R$ 0.00</div>`)[0];
+                popup_077dd039ae04b3e32c5c37bad561221e.setContent(html_5015af312e74b1791d71a3944cc33a95);
+            
+        
+
+        marker_d22f95f4060a159a35ec2d0716d33714.bindPopup(popup_077dd039ae04b3e32c5c37bad561221e)
+        ;
+
+        
+    
+    
+                marker_d22f95f4060a159a35ec2d0716d33714.setIcon(div_icon_27c90764cf5f874357d210c075c43e7c);
+            
+    
+            var marker_c9534578b29ec174286ceed326b66309 = L.marker(
+                [-23.6025, -46.6643],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_8bf0d837752c809ed6c17ae63455116d = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#00D4FF\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_a45b0ef56b6e015ddc0c104eec25f5a2 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_019e3b3ff3b74b1f73dea9660b111fa9 = $(`<div id="html_019e3b3ff3b74b1f73dea9660b111fa9" style="width: 100.0%; height: 100.0%;"><b>Filial: 207</b><br>Zona: Sul<br>Perda: R$ 0.00</div>`)[0];
+                popup_a45b0ef56b6e015ddc0c104eec25f5a2.setContent(html_019e3b3ff3b74b1f73dea9660b111fa9);
+            
+        
+
+        marker_c9534578b29ec174286ceed326b66309.bindPopup(popup_a45b0ef56b6e015ddc0c104eec25f5a2)
+        ;
+
+        
+    
+    
+                marker_c9534578b29ec174286ceed326b66309.setIcon(div_icon_8bf0d837752c809ed6c17ae63455116d);
+            
+    
+            var marker_08261f01b54683ced4fff5a677b530d8 = L.marker(
+                [-23.5817, -46.5852],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_88e0e4067a56b98ef6dbb9f7b540d989 = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#00D4FF\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_d00884ffdc78a8393c5848d689df345c = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_111c9d0c7bd8e5ad978d5f9cb8f0e00a = $(`<div id="html_111c9d0c7bd8e5ad978d5f9cb8f0e00a" style="width: 100.0%; height: 100.0%;"><b>Filial: 216</b><br>Zona: Sul<br>Perda: R$ 0.00</div>`)[0];
+                popup_d00884ffdc78a8393c5848d689df345c.setContent(html_111c9d0c7bd8e5ad978d5f9cb8f0e00a);
+            
+        
+
+        marker_08261f01b54683ced4fff5a677b530d8.bindPopup(popup_d00884ffdc78a8393c5848d689df345c)
+        ;
+
+        
+    
+    
+                marker_08261f01b54683ced4fff5a677b530d8.setIcon(div_icon_88e0e4067a56b98ef6dbb9f7b540d989);
+            
+    
+            var marker_d8d9802e4b45e295a3355c6857975eb2 = L.marker(
+                [-23.6135, -46.6806],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_528cafce6ad1b39e976812f5089966fc = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#00D4FF\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_4841fcce7765c5c8336a0bc2ede06270 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_36b7e0dff1b20af09adddaac32c3739d = $(`<div id="html_36b7e0dff1b20af09adddaac32c3739d" style="width: 100.0%; height: 100.0%;"><b>Filial: 225</b><br>Zona: Sul<br>Perda: R$ 0.00</div>`)[0];
+                popup_4841fcce7765c5c8336a0bc2ede06270.setContent(html_36b7e0dff1b20af09adddaac32c3739d);
+            
+        
+
+        marker_d8d9802e4b45e295a3355c6857975eb2.bindPopup(popup_4841fcce7765c5c8336a0bc2ede06270)
+        ;
+
+        
+    
+    
+                marker_d8d9802e4b45e295a3355c6857975eb2.setIcon(div_icon_528cafce6ad1b39e976812f5089966fc);
+            
+    
+            var marker_7915ac1365954c6e7806054ff122f3c0 = L.marker(
+                [-23.5472, -46.6394],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_7d6f8d3934d0a76643246663da45b39d = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#00D4FF\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_911128f7da9042a38df5ff74a5377153 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_99c2cb7927b6060416f2e862f21b18ad = $(`<div id="html_99c2cb7927b6060416f2e862f21b18ad" style="width: 100.0%; height: 100.0%;"><b>Filial: 227</b><br>Zona: Oeste<br>Perda: R$ 0.00</div>`)[0];
+                popup_911128f7da9042a38df5ff74a5377153.setContent(html_99c2cb7927b6060416f2e862f21b18ad);
+            
+        
+
+        marker_7915ac1365954c6e7806054ff122f3c0.bindPopup(popup_911128f7da9042a38df5ff74a5377153)
+        ;
+
+        
+    
+    
+                marker_7915ac1365954c6e7806054ff122f3c0.setIcon(div_icon_7d6f8d3934d0a76643246663da45b39d);
+            
+    
+            var marker_e099acc31c268b7327c4c6c7e77dd975 = L.marker(
+                [-23.5463, -46.6352],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_685baf0e79fce92d21651084659ef253 = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#00D4FF\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_8eba6e87de26d72ad259fac3842a1b35 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_a36e802c22275b1518cda3b3da72c699 = $(`<div id="html_a36e802c22275b1518cda3b3da72c699" style="width: 100.0%; height: 100.0%;"><b>Filial: 250</b><br>Zona: Centro<br>Perda: R$ 0.00</div>`)[0];
+                popup_8eba6e87de26d72ad259fac3842a1b35.setContent(html_a36e802c22275b1518cda3b3da72c699);
+            
+        
+
+        marker_e099acc31c268b7327c4c6c7e77dd975.bindPopup(popup_8eba6e87de26d72ad259fac3842a1b35)
+        ;
+
+        
+    
+    
+                marker_e099acc31c268b7327c4c6c7e77dd975.setIcon(div_icon_685baf0e79fce92d21651084659ef253);
+            
+    
+            var marker_e867f9f3af9c8741ee1aea061a40853a = L.marker(
+                [-23.5169, -46.5888],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_6decd3f58141e30427e14f5cfeca9d38 = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#00D4FF\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_14259fbf0b4361d8eef6328e9c639871 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_44e98e0cacd16f084b5980e445c0d470 = $(`<div id="html_44e98e0cacd16f084b5980e445c0d470" style="width: 100.0%; height: 100.0%;"><b>Filial: 258</b><br>Zona: Norte<br>Perda: R$ 0.00</div>`)[0];
+                popup_14259fbf0b4361d8eef6328e9c639871.setContent(html_44e98e0cacd16f084b5980e445c0d470);
+            
+        
+
+        marker_e867f9f3af9c8741ee1aea061a40853a.bindPopup(popup_14259fbf0b4361d8eef6328e9c639871)
+        ;
+
+        
+    
+    
+                marker_e867f9f3af9c8741ee1aea061a40853a.setIcon(div_icon_6decd3f58141e30427e14f5cfeca9d38);
+            
+    
+            var marker_2d94c145743066e32ca2650fb99ec8a9 = L.marker(
+                [-23.6024, -46.6144],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_377d521597465ece6f59dfc3ee405588 = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#00D4FF\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_e7ce2b372a5eea15564469f8fbf3b6d5 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_615ba9977c5304b22b216eb4c0460bae = $(`<div id="html_615ba9977c5304b22b216eb4c0460bae" style="width: 100.0%; height: 100.0%;"><b>Filial: 267</b><br>Zona: Oeste<br>Perda: R$ 0.00</div>`)[0];
+                popup_e7ce2b372a5eea15564469f8fbf3b6d5.setContent(html_615ba9977c5304b22b216eb4c0460bae);
+            
+        
+
+        marker_2d94c145743066e32ca2650fb99ec8a9.bindPopup(popup_e7ce2b372a5eea15564469f8fbf3b6d5)
+        ;
+
+        
+    
+    
+                marker_2d94c145743066e32ca2650fb99ec8a9.setIcon(div_icon_377d521597465ece6f59dfc3ee405588);
+            
+    
+            var marker_6b23622ccf55094729bd85db89f99867 = L.marker(
+                [-23.5939, -46.6771],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_be656949bdcd73bb059ea157de2e94ee = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#00D4FF\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_40ffe2e441e965ab4665c0f7b05191ab = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_01a24fc3f25663f5ba280613189ce3b4 = $(`<div id="html_01a24fc3f25663f5ba280613189ce3b4" style="width: 100.0%; height: 100.0%;"><b>Filial: 348</b><br>Zona: Sul<br>Perda: R$ 0.00</div>`)[0];
+                popup_40ffe2e441e965ab4665c0f7b05191ab.setContent(html_01a24fc3f25663f5ba280613189ce3b4);
+            
+        
+
+        marker_6b23622ccf55094729bd85db89f99867.bindPopup(popup_40ffe2e441e965ab4665c0f7b05191ab)
+        ;
+
+        
+    
+    
+                marker_6b23622ccf55094729bd85db89f99867.setIcon(div_icon_be656949bdcd73bb059ea157de2e94ee);
+            
+    
+            var marker_66aedf86b587f7eb9a38b208b00bb279 = L.marker(
+                [-23.577, -46.7415],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_5f5b9ef303cf9407073962ea3b271ac1 = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#00D4FF\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_8059b1e723365a09eea30b0f4e4c3899 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_7ffde3feddb2830edc9758f86e1b4604 = $(`<div id="html_7ffde3feddb2830edc9758f86e1b4604" style="width: 100.0%; height: 100.0%;"><b>Filial: 405</b><br>Zona: Oeste<br>Perda: R$ 0.00</div>`)[0];
+                popup_8059b1e723365a09eea30b0f4e4c3899.setContent(html_7ffde3feddb2830edc9758f86e1b4604);
+            
+        
+
+        marker_66aedf86b587f7eb9a38b208b00bb279.bindPopup(popup_8059b1e723365a09eea30b0f4e4c3899)
+        ;
+
+        
+    
+    
+                marker_66aedf86b587f7eb9a38b208b00bb279.setIcon(div_icon_5f5b9ef303cf9407073962ea3b271ac1);
+            
+    
+            var marker_e37ad5f7d7a8376787a840289b078f90 = L.marker(
+                [-23.5785, -46.6238],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_56e3107f7c708743ca6e38f8553eb572 = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#00D4FF\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_af255c8a92882f353b66b29c8386d4bf = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_691894692e14daf123c5eee77c4640cc = $(`<div id="html_691894692e14daf123c5eee77c4640cc" style="width: 100.0%; height: 100.0%;"><b>Filial: 437</b><br>Zona: Sul<br>Perda: R$ 0.00</div>`)[0];
+                popup_af255c8a92882f353b66b29c8386d4bf.setContent(html_691894692e14daf123c5eee77c4640cc);
+            
+        
+
+        marker_e37ad5f7d7a8376787a840289b078f90.bindPopup(popup_af255c8a92882f353b66b29c8386d4bf)
+        ;
+
+        
+    
+    
+                marker_e37ad5f7d7a8376787a840289b078f90.setIcon(div_icon_56e3107f7c708743ca6e38f8553eb572);
+            
+    
+            var marker_da9163e740f933ad92955c1adfd6e8a6 = L.marker(
+                [-23.6072, -46.6933],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_7e291c912bd9cb996e7c7aa443f97303 = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#00D4FF\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_b7b4695b8f147cc2a85dbc0c4cdf4081 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_80b78e4635fcceac74e5f21176d65f67 = $(`<div id="html_80b78e4635fcceac74e5f21176d65f67" style="width: 100.0%; height: 100.0%;"><b>Filial: 452</b><br>Zona: Sul<br>Perda: R$ 0.00</div>`)[0];
+                popup_b7b4695b8f147cc2a85dbc0c4cdf4081.setContent(html_80b78e4635fcceac74e5f21176d65f67);
+            
+        
+
+        marker_da9163e740f933ad92955c1adfd6e8a6.bindPopup(popup_b7b4695b8f147cc2a85dbc0c4cdf4081)
+        ;
+
+        
+    
+    
+                marker_da9163e740f933ad92955c1adfd6e8a6.setIcon(div_icon_7e291c912bd9cb996e7c7aa443f97303);
+            
+    
+            var marker_6ab5ff14ab3838922fd70365146707d2 = L.marker(
+                [-23.4846, -46.4297],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_1cc84f221d11bf6a4c27521f5b103b64 = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#00D4FF\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_e25c3a0c537e2eb325777021a772a324 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_35a9f9af6b66fcc9ab7ccda044a69ecd = $(`<div id="html_35a9f9af6b66fcc9ab7ccda044a69ecd" style="width: 100.0%; height: 100.0%;"><b>Filial: 490</b><br>Zona: Norte<br>Perda: R$ 0.00</div>`)[0];
+                popup_e25c3a0c537e2eb325777021a772a324.setContent(html_35a9f9af6b66fcc9ab7ccda044a69ecd);
+            
+        
+
+        marker_6ab5ff14ab3838922fd70365146707d2.bindPopup(popup_e25c3a0c537e2eb325777021a772a324)
+        ;
+
+        
+    
+    
+                marker_6ab5ff14ab3838922fd70365146707d2.setIcon(div_icon_1cc84f221d11bf6a4c27521f5b103b64);
+            
+    
+            var marker_db22b82af25b9d58ceec309d0edd4a93 = L.marker(
+                [-23.6253, -46.765],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_961bf4db63e568c3a2d2c17fb3cb29b6 = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#00D4FF\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_066e2fa11d28493afae531e6f9505695 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_5876dd1ff7ecf163e75c5c2c0a2d8cc7 = $(`<div id="html_5876dd1ff7ecf163e75c5c2c0a2d8cc7" style="width: 100.0%; height: 100.0%;"><b>Filial: 502</b><br>Zona: Norte<br>Perda: R$ 0.00</div>`)[0];
+                popup_066e2fa11d28493afae531e6f9505695.setContent(html_5876dd1ff7ecf163e75c5c2c0a2d8cc7);
+            
+        
+
+        marker_db22b82af25b9d58ceec309d0edd4a93.bindPopup(popup_066e2fa11d28493afae531e6f9505695)
+        ;
+
+        
+    
+    
+                marker_db22b82af25b9d58ceec309d0edd4a93.setIcon(div_icon_961bf4db63e568c3a2d2c17fb3cb29b6);
+            
+    
+            var marker_4c2b7a0265a00677ed8f850fedd6e125 = L.marker(
+                [-23.5867, -46.6429],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_6daac9b7a5f262c7e190d1fcf042f9e7 = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#00D4FF\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_409ac7e4bf9aa2b81d356d3611fa0aae = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_09b6f1fe926f17ec1ad1d48dca152257 = $(`<div id="html_09b6f1fe926f17ec1ad1d48dca152257" style="width: 100.0%; height: 100.0%;"><b>Filial: 729</b><br>Zona: Sul<br>Perda: R$ 0.00</div>`)[0];
+                popup_409ac7e4bf9aa2b81d356d3611fa0aae.setContent(html_09b6f1fe926f17ec1ad1d48dca152257);
+            
+        
+
+        marker_4c2b7a0265a00677ed8f850fedd6e125.bindPopup(popup_409ac7e4bf9aa2b81d356d3611fa0aae)
+        ;
+
+        
+    
+    
+                marker_4c2b7a0265a00677ed8f850fedd6e125.setIcon(div_icon_6daac9b7a5f262c7e190d1fcf042f9e7);
+            
+    
+            var marker_714cf24f88bd16cf13fe345c8accdaa8 = L.marker(
+                [-23.5326, -46.6489],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_c68fbc15b1ed0e7498fae5b4b6bb0ddd = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#00D4FF\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_90c43f25dc55648c9b59070e4383a7c0 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_cc89ec69a308d4f8fb9ffbc0a76d5032 = $(`<div id="html_cc89ec69a308d4f8fb9ffbc0a76d5032" style="width: 100.0%; height: 100.0%;"><b>Filial: 917</b><br>Zona: Oeste<br>Perda: R$ 0.00</div>`)[0];
+                popup_90c43f25dc55648c9b59070e4383a7c0.setContent(html_cc89ec69a308d4f8fb9ffbc0a76d5032);
+            
+        
+
+        marker_714cf24f88bd16cf13fe345c8accdaa8.bindPopup(popup_90c43f25dc55648c9b59070e4383a7c0)
+        ;
+
+        
+    
+    
+                marker_714cf24f88bd16cf13fe345c8accdaa8.setIcon(div_icon_c68fbc15b1ed0e7498fae5b4b6bb0ddd);
+            
+    
+            var marker_8a52bfffe94723bfdb75dbd89e5ebec5 = L.marker(
+                [-23.5684, -46.756],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_aa19aae972394812cbf2abce9efedffc = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#00D4FF\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_a1152bc9c422d76884adfffabb4fb23d = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_22c68348b1fd4e592b5f9618ad461a7c = $(`<div id="html_22c68348b1fd4e592b5f9618ad461a7c" style="width: 100.0%; height: 100.0%;"><b>Filial: 919</b><br>Zona: Oeste<br>Perda: R$ 0.00</div>`)[0];
+                popup_a1152bc9c422d76884adfffabb4fb23d.setContent(html_22c68348b1fd4e592b5f9618ad461a7c);
+            
+        
+
+        marker_8a52bfffe94723bfdb75dbd89e5ebec5.bindPopup(popup_a1152bc9c422d76884adfffabb4fb23d)
+        ;
+
+        
+    
+    
+                marker_8a52bfffe94723bfdb75dbd89e5ebec5.setIcon(div_icon_aa19aae972394812cbf2abce9efedffc);
+            
+    
+            var marker_d3d04f1c4f5e9f97205f3b0b422ed0f0 = L.marker(
+                [-23.6055, -46.6728],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_873e44510df1c755365d44c7e62e58d6 = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#00D4FF\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_339383c7a0bb3447cbbdf5f8bada7f61 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_6a7dfcf295748f3bc8bf986ac12267ad = $(`<div id="html_6a7dfcf295748f3bc8bf986ac12267ad" style="width: 100.0%; height: 100.0%;"><b>Filial: 7394</b><br>Zona: Sul<br>Perda: R$ 0.00</div>`)[0];
+                popup_339383c7a0bb3447cbbdf5f8bada7f61.setContent(html_6a7dfcf295748f3bc8bf986ac12267ad);
+            
+        
+
+        marker_d3d04f1c4f5e9f97205f3b0b422ed0f0.bindPopup(popup_339383c7a0bb3447cbbdf5f8bada7f61)
+        ;
+
+        
+    
+    
+                marker_d3d04f1c4f5e9f97205f3b0b422ed0f0.setIcon(div_icon_873e44510df1c755365d44c7e62e58d6);
+            
+    
+            var marker_9f63d25cd751bab925ce2215fd8893cc = L.marker(
+                [-23.5776, -46.6404],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_cb3dde06f0feeebe1fbe424c1938294d = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#00D4FF\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_14ceb3758257d423077821739a507abf = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_1af7da3d8e2d18e82f2d28988b02f297 = $(`<div id="html_1af7da3d8e2d18e82f2d28988b02f297" style="width: 100.0%; height: 100.0%;"><b>Filial: 7416</b><br>Zona: Sul<br>Perda: R$ 0.00</div>`)[0];
+                popup_14ceb3758257d423077821739a507abf.setContent(html_1af7da3d8e2d18e82f2d28988b02f297);
+            
+        
+
+        marker_9f63d25cd751bab925ce2215fd8893cc.bindPopup(popup_14ceb3758257d423077821739a507abf)
+        ;
+
+        
+    
+    
+                marker_9f63d25cd751bab925ce2215fd8893cc.setIcon(div_icon_cb3dde06f0feeebe1fbe424c1938294d);
+            
+    
+            var marker_c870d8df0210c59cb22c7706ff6d3cfc = L.marker(
+                [-23.5668, -46.6489],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_89519e2a9c6a96ead591f28ef17c3711 = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#00D4FF\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_9b4f4075862985e89e1851a91d773c46 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_c09b7427aed9059fef5d3e0bb0970f34 = $(`<div id="html_c09b7427aed9059fef5d3e0bb0970f34" style="width: 100.0%; height: 100.0%;"><b>Filial: 7427</b><br>Zona: Sul<br>Perda: R$ 0.00</div>`)[0];
+                popup_9b4f4075862985e89e1851a91d773c46.setContent(html_c09b7427aed9059fef5d3e0bb0970f34);
+            
+        
+
+        marker_c870d8df0210c59cb22c7706ff6d3cfc.bindPopup(popup_9b4f4075862985e89e1851a91d773c46)
+        ;
+
+        
+    
+    
+                marker_c870d8df0210c59cb22c7706ff6d3cfc.setIcon(div_icon_89519e2a9c6a96ead591f28ef17c3711);
+            
+    
+            var marker_2260266bd6e65f71951bf7986511d1d7 = L.marker(
+                [-23.5006, -46.5893],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_0255992b9cf87b601183abd92b6704a9 = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#00D4FF\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_9dc842b5376f146022f98737ef0728fe = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_6dd213c5ab31e1539a8d47fc32ac6cf7 = $(`<div id="html_6dd213c5ab31e1539a8d47fc32ac6cf7" style="width: 100.0%; height: 100.0%;"><b>Filial: 7428</b><br>Zona: Norte<br>Perda: R$ 0.00</div>`)[0];
+                popup_9dc842b5376f146022f98737ef0728fe.setContent(html_6dd213c5ab31e1539a8d47fc32ac6cf7);
+            
+        
+
+        marker_2260266bd6e65f71951bf7986511d1d7.bindPopup(popup_9dc842b5376f146022f98737ef0728fe)
+        ;
+
+        
+    
+    
+                marker_2260266bd6e65f71951bf7986511d1d7.setIcon(div_icon_0255992b9cf87b601183abd92b6704a9);
+            
+    
+            var marker_b46173987e3194ce9b299669e18837f8 = L.marker(
+                [-23.5768, -46.6499],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_f1e91d8a959637c5f301e756d83c3dce = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#00D4FF\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_cc2b8ca5073cf0a27411ca8324d3b921 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_4e61347db67372afcb3dc26a3f8267cf = $(`<div id="html_4e61347db67372afcb3dc26a3f8267cf" style="width: 100.0%; height: 100.0%;"><b>Filial: 7439</b><br>Zona: Sul<br>Perda: R$ 0.00</div>`)[0];
+                popup_cc2b8ca5073cf0a27411ca8324d3b921.setContent(html_4e61347db67372afcb3dc26a3f8267cf);
+            
+        
+
+        marker_b46173987e3194ce9b299669e18837f8.bindPopup(popup_cc2b8ca5073cf0a27411ca8324d3b921)
+        ;
+
+        
+    
+    
+                marker_b46173987e3194ce9b299669e18837f8.setIcon(div_icon_f1e91d8a959637c5f301e756d83c3dce);
+            
+    
+            var marker_603a15a83ebaec18652c496498a3499d = L.marker(
+                [-23.585, -46.6365],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_14e3891b37a6782c857d0095bc8f61c6 = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#00D4FF\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_37561c581afeff10f3259458946b85fe = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_1d9afd6cf964ec623c4255ba442b0e55 = $(`<div id="html_1d9afd6cf964ec623c4255ba442b0e55" style="width: 100.0%; height: 100.0%;"><b>Filial: 7445</b><br>Zona: Sul<br>Perda: R$ 0.00</div>`)[0];
+                popup_37561c581afeff10f3259458946b85fe.setContent(html_1d9afd6cf964ec623c4255ba442b0e55);
+            
+        
+
+        marker_603a15a83ebaec18652c496498a3499d.bindPopup(popup_37561c581afeff10f3259458946b85fe)
+        ;
+
+        
+    
+    
+                marker_603a15a83ebaec18652c496498a3499d.setIcon(div_icon_14e3891b37a6782c857d0095bc8f61c6);
+            
+    
+            var marker_2403a589a194c597aa2d1ecab5bffa9d = L.marker(
+                [-23.5429, -46.6514],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_35e1766f5dd612edd3d87587bd03816f = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#00D4FF\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_14f7507341aeb2e662fcb4de6f5a72af = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_ca336f973a827ec5db20c8f56d491d00 = $(`<div id="html_ca336f973a827ec5db20c8f56d491d00" style="width: 100.0%; height: 100.0%;"><b>Filial: 7465</b><br>Zona: Oeste<br>Perda: R$ 0.00</div>`)[0];
+                popup_14f7507341aeb2e662fcb4de6f5a72af.setContent(html_ca336f973a827ec5db20c8f56d491d00);
+            
+        
+
+        marker_2403a589a194c597aa2d1ecab5bffa9d.bindPopup(popup_14f7507341aeb2e662fcb4de6f5a72af)
+        ;
+
+        
+    
+    
+                marker_2403a589a194c597aa2d1ecab5bffa9d.setIcon(div_icon_35e1766f5dd612edd3d87587bd03816f);
+            
+    
+            var marker_7b50f0b609aea67583870d8770224c72 = L.marker(
+                [-23.5862, -46.641],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_65817f89a949f9a26e02d8d37b4b3aeb = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#00D4FF\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_a4de4662f5c69280b1fe72de73531a1d = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_5bff3c0f67b9a74e2cf17572e1c1d91a = $(`<div id="html_5bff3c0f67b9a74e2cf17572e1c1d91a" style="width: 100.0%; height: 100.0%;"><b>Filial: 7471</b><br>Zona: Sul<br>Perda: R$ 0.00</div>`)[0];
+                popup_a4de4662f5c69280b1fe72de73531a1d.setContent(html_5bff3c0f67b9a74e2cf17572e1c1d91a);
+            
+        
+
+        marker_7b50f0b609aea67583870d8770224c72.bindPopup(popup_a4de4662f5c69280b1fe72de73531a1d)
+        ;
+
+        
+    
+    
+                marker_7b50f0b609aea67583870d8770224c72.setIcon(div_icon_65817f89a949f9a26e02d8d37b4b3aeb);
+            
+    
+            var marker_6d5d9afa7941f5051255e2134a549bb9 = L.marker(
+                [-23.5033, -46.6394],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_de5a565c945de52184702cde1882dbad = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#00D4FF\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_d2ba25bbcaf8e2bf0fc2c281e5fd7f6c = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_fae752dab4bceb922861183bc24c2674 = $(`<div id="html_fae752dab4bceb922861183bc24c2674" style="width: 100.0%; height: 100.0%;"><b>Filial: 7478</b><br>Zona: Leste<br>Perda: R$ 0.00</div>`)[0];
+                popup_d2ba25bbcaf8e2bf0fc2c281e5fd7f6c.setContent(html_fae752dab4bceb922861183bc24c2674);
+            
+        
+
+        marker_6d5d9afa7941f5051255e2134a549bb9.bindPopup(popup_d2ba25bbcaf8e2bf0fc2c281e5fd7f6c)
+        ;
+
+        
+    
+    
+                marker_6d5d9afa7941f5051255e2134a549bb9.setIcon(div_icon_de5a565c945de52184702cde1882dbad);
+            
+    
+            var marker_d5a13481147f2df7216ee76a695542cd = L.marker(
+                [-23.5263, -46.732],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_1f9b434bd9331dc376982b68697b6ba4 = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#00D4FF\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_2d50b7a1667a0ba467162836b67b5c57 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_a24ec94f60f03e073631804de808a2a0 = $(`<div id="html_a24ec94f60f03e073631804de808a2a0" style="width: 100.0%; height: 100.0%;"><b>Filial: 7486</b><br>Zona: Sul<br>Perda: R$ 0.00</div>`)[0];
+                popup_2d50b7a1667a0ba467162836b67b5c57.setContent(html_a24ec94f60f03e073631804de808a2a0);
+            
+        
+
+        marker_d5a13481147f2df7216ee76a695542cd.bindPopup(popup_2d50b7a1667a0ba467162836b67b5c57)
+        ;
+
+        
+    
+    
+                marker_d5a13481147f2df7216ee76a695542cd.setIcon(div_icon_1f9b434bd9331dc376982b68697b6ba4);
+            
+    
+            var marker_2263a0ecfa49f035ecae73f487e4ef5e = L.marker(
+                [-23.5711, -46.6345],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_495bbf7dbc3d954f4f1b8f47932fb06c = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#00D4FF\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_f0c3a3430d73b667066c6d34699f9525 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_2c19a6b3cbbb753ada9d29ced9d09a74 = $(`<div id="html_2c19a6b3cbbb753ada9d29ced9d09a74" style="width: 100.0%; height: 100.0%;"><b>Filial: 7490</b><br>Zona: Sul<br>Perda: R$ 0.00</div>`)[0];
+                popup_f0c3a3430d73b667066c6d34699f9525.setContent(html_2c19a6b3cbbb753ada9d29ced9d09a74);
+            
+        
+
+        marker_2263a0ecfa49f035ecae73f487e4ef5e.bindPopup(popup_f0c3a3430d73b667066c6d34699f9525)
+        ;
+
+        
+    
+    
+                marker_2263a0ecfa49f035ecae73f487e4ef5e.setIcon(div_icon_495bbf7dbc3d954f4f1b8f47932fb06c);
+            
+    
+            var marker_c34dfb9f7d4c823fb5206f1cc20becb9 = L.marker(
+                [-23.5259, -46.6962],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_df1abb890da122947e73ba141ea1d989 = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#00D4FF\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_dd5c49e58617340b3d2450b7ca1231a1 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_45cc228959a1406a5a1f6da14ff2ff2d = $(`<div id="html_45cc228959a1406a5a1f6da14ff2ff2d" style="width: 100.0%; height: 100.0%;"><b>Filial: 7496</b><br>Zona: Oeste<br>Perda: R$ 0.00</div>`)[0];
+                popup_dd5c49e58617340b3d2450b7ca1231a1.setContent(html_45cc228959a1406a5a1f6da14ff2ff2d);
+            
+        
+
+        marker_c34dfb9f7d4c823fb5206f1cc20becb9.bindPopup(popup_dd5c49e58617340b3d2450b7ca1231a1)
+        ;
+
+        
+    
+    
+                marker_c34dfb9f7d4c823fb5206f1cc20becb9.setIcon(div_icon_df1abb890da122947e73ba141ea1d989);
+            
+    
+            var marker_8ec694e93c06255ec1d4ac488227c26c = L.marker(
+                [-23.4662, -46.5841],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_ce1692fe4fcb6de79d2f72b9e0d7c8cd = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#00D4FF\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_0d360e93eaaacb3f77fa16f3f3bc83fa = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_ab4738ed722a9e8ee5148249f36b6eaa = $(`<div id="html_ab4738ed722a9e8ee5148249f36b6eaa" style="width: 100.0%; height: 100.0%;"><b>Filial: 7518</b><br>Zona: Norte<br>Perda: R$ 0.00</div>`)[0];
+                popup_0d360e93eaaacb3f77fa16f3f3bc83fa.setContent(html_ab4738ed722a9e8ee5148249f36b6eaa);
+            
+        
+
+        marker_8ec694e93c06255ec1d4ac488227c26c.bindPopup(popup_0d360e93eaaacb3f77fa16f3f3bc83fa)
+        ;
+
+        
+    
+    
+                marker_8ec694e93c06255ec1d4ac488227c26c.setIcon(div_icon_ce1692fe4fcb6de79d2f72b9e0d7c8cd);
+            
+    
+            var marker_89866ac14527e71bd8e1966f2c1e57f0 = L.marker(
+                [-23.6242, -46.703],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_2757d4c0a4484f02893b6582956cd48c = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#00D4FF\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_c31ec96423da5dcc001827ed8dda54e3 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_367f67aa5183a18aaa99894e38ea4856 = $(`<div id="html_367f67aa5183a18aaa99894e38ea4856" style="width: 100.0%; height: 100.0%;"><b>Filial: 7526</b><br>Zona: Sul<br>Perda: R$ 0.00</div>`)[0];
+                popup_c31ec96423da5dcc001827ed8dda54e3.setContent(html_367f67aa5183a18aaa99894e38ea4856);
+            
+        
+
+        marker_89866ac14527e71bd8e1966f2c1e57f0.bindPopup(popup_c31ec96423da5dcc001827ed8dda54e3)
+        ;
+
+        
+    
+    
+                marker_89866ac14527e71bd8e1966f2c1e57f0.setIcon(div_icon_2757d4c0a4484f02893b6582956cd48c);
+            
+    
+            var marker_e1b1f3260ed7b6590e23523ebe83e669 = L.marker(
+                [-23.4817, -46.6219],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_4747178677dfdd4daec775d709c3ce76 = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#00D4FF\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_7af9ab8dbbba3f75757f4be744a92925 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_b75a368e5f09761006e617074815a7d9 = $(`<div id="html_b75a368e5f09761006e617074815a7d9" style="width: 100.0%; height: 100.0%;"><b>Filial: 1079</b><br>Zona: Leste<br>Perda: R$ 0.00</div>`)[0];
+                popup_7af9ab8dbbba3f75757f4be744a92925.setContent(html_b75a368e5f09761006e617074815a7d9);
+            
+        
+
+        marker_e1b1f3260ed7b6590e23523ebe83e669.bindPopup(popup_7af9ab8dbbba3f75757f4be744a92925)
+        ;
+
+        
+    
+    
+                marker_e1b1f3260ed7b6590e23523ebe83e669.setIcon(div_icon_4747178677dfdd4daec775d709c3ce76);
+            
+    
+            var marker_5ac51b990c143cb8b75022ed77eaeeea = L.marker(
+                [-23.7566, -46.7074],
+                {
+}
+            ).addTo(map_6c13d95865d776fc96794600dbfeaa7b);
+        
+    
+            var div_icon_dc06b8317c5a233da58ebd851c6e4c55 = L.divIcon({
+  "html": "\u003csvg width=\"55px\" height=\"55px\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n    \u003cpath d=\"M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z\" fill=\"#00D4FF\" stroke=\"white\" stroke-width=\"1\"/\u003e\n    \u003ccircle cx=\"12\" cy=\"9\" r=\"3\" fill=\"white\"/\u003e\u003c/svg\u003e",
+  "iconSize": [55, 55],
+  "iconAnchor": [27.5, 55],
+  "className": "empty",
+});
+        
+    
+        var popup_e1a90cd4aaacaeebd060590b7dbbbee8 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_aa87669c746e20aff989c79616c48e2b = $(`<div id="html_aa87669c746e20aff989c79616c48e2b" style="width: 100.0%; height: 100.0%;"><b>Filial: 1347</b><br>Zona: Sul<br>Perda: R$ 0.00</div>`)[0];
+                popup_e1a90cd4aaacaeebd060590b7dbbbee8.setContent(html_aa87669c746e20aff989c79616c48e2b);
+            
+        
+
+        marker_5ac51b990c143cb8b75022ed77eaeeea.bindPopup(popup_e1a90cd4aaacaeebd060590b7dbbbee8)
+        ;
+
+        
+    
+    
+                marker_5ac51b990c143cb8b75022ed77eaeeea.setIcon(div_icon_dc06b8317c5a233da58ebd851c6e4c55);
+            
+</script>
+</html>

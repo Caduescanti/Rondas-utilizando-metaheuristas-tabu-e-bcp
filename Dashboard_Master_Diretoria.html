@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Executive Dashboard - Rondas Táticas</title>
+    <style>
+        :root { --primary-color: #2c3e50; --accent-color: #00cec9; --bg-color: #eaeff2; --sidebar-bg: #1e272e; --text-light: #ecf0f1; --hover-color: #34495e; }
+        body { margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; display: flex; height: 100vh; background-color: var(--bg-color); overflow: hidden; }
+        
+        /* O "CANO": Menu lateral retrátil */
+        .sidebar { 
+            width: 60px; 
+            background-color: var(--sidebar-bg); 
+            color: var(--text-light); 
+            display: flex; 
+            flex-direction: column; 
+            box-shadow: 2px 0 10px rgba(0,0,0,0.3); 
+            z-index: 1000; 
+            overflow-x: hidden; 
+            transition: width 0.3s ease; 
+            white-space: nowrap; 
+        }
+        
+        .sidebar:hover { width: 300px; }
+
+        .sidebar-header { padding: 15px 0; display: flex; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); min-width: 300px; }
+        .sidebar-header .icon-logo { min-width: 60px; text-align: center; font-size: 22px; }
+        .sidebar-header .text-logo { opacity: 0; transition: opacity 0.3s; }
+        .sidebar:hover .sidebar-header .text-logo { opacity: 1; }
+        
+        .sidebar-header h2 { margin: 0; font-size: 16px; color: var(--accent-color); letter-spacing: 1px; text-transform: uppercase; }
+        .sidebar-header p { margin: 2px 0 0 0; font-size: 10px; color: #bdc3c7; }
+        
+        .menu { list-style: none; padding: 0; margin: 10px 0; flex-grow: 1; }
+        
+        .menu-section { padding: 10px 0 5px 20px; font-size: 10px; color: #7f8c8d; text-transform: uppercase; letter-spacing: 1px; font-weight: bold; opacity: 0; transition: opacity 0.3s; }
+        .sidebar:hover .menu-section { opacity: 1; }
+        
+        .menu-item { cursor: pointer; border-left: 3px solid transparent; transition: all 0.2s ease; font-size: 13px; font-weight: 500; display: flex; align-items: center; border-radius: 4px; margin: 5px 5px; height: 40px; min-width: 290px;}
+        .menu-item .icon { min-width: 50px; text-align: center; font-size: 16px; }
+        
+        .menu-item:hover { background-color: var(--hover-color); border-left: 3px solid var(--accent-color); color: white; }
+        .menu-item.active { background-color: var(--accent-color); border-left: 3px solid #bdc3c7; color: white; font-weight: bold; box-shadow: 0 2px 4px rgba(0,206,201,0.2); }
+        
+        .content { flex-grow: 1; display: flex; flex-direction: column; background-color: var(--bg-color); transition: margin-left 0.3s ease; }
+        
+        .topbar { height: 40px; background-color: white; box-shadow: 0 1px 4px rgba(0,0,0,0.1); display: flex; align-items: center; padding: 0 20px; font-size: 14px; font-weight: bold; color: var(--primary-color); z-index: 900; }
+        
+        .iframe-container { flex-grow: 1; padding: 10px; overflow: hidden; }
+        iframe { width: 100%; height: 100%; border: none; border-radius: 6px; box-shadow: 0 1px 5px rgba(0,0,0,0.05); background-color: white; }
+        
+        .sidebar-footer { padding: 15px 0; text-align: center; font-size: 10px; color: #7f8c8d; border-top: 1px solid rgba(255,255,255,0.1); min-width: 300px; opacity: 0; transition: opacity 0.3s;}
+        .sidebar:hover .sidebar-footer { opacity: 1; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <div class="icon-logo"></div>
+            <div class="text-logo">
+                <h2>PREVENÇÃO ATIVA</h2>
+                <p>Data Science & Otimização</p>
+            </div>
+        </div>
+        
+        <ul class="menu">
+            <div class="menu-section">Visão de Negócio</div>
+            <li class="menu-item active" onclick="loadContent(this, 'Panorama_Perdas_Top5.html', 'Panorama Financeiro: Sangramento de 2025 e Lojas Críticas')">
+                <div class="icon"></div> Panorama de Perdas (2025)
+            </li>
+            <li class="menu-item" onclick="loadContent(this, 'Dashboard_Financeiro_ROI_BaseReal.html', 'Business Case (Análise de ROI e Break-Even)')">
+                <div class="icon"></div> Viabilidade Financeira (ROI)
+            </li>
+
+            <div class="menu-section">Estratégia Vencedora</div>
+            <li class="menu-item" onclick="loadContent(this, 'Dashboard_BCP_4Motos_SLA_TrechoATrecho.html', 'Painel de Roteirização Exata (Branch and Price)')">
+                <div class="icon"></div> Otimização BCP (4 Motos)
+            </li>
+            <li class="menu-item" onclick="loadContent(this, 'Relatorio_SLA_Tabela.html', 'Tabela de SLA de Quilometragem (Trecho a Trecho)')">
+                <div class="icon"></div> Relatório Operacional (SLA)
+            </li>
+            <li class="menu-item" onclick="loadContent(this, 'Mapa_BCP_4Motos_SLA_TrechoATrecho.html', 'Mapa Tático Final (Controle de Camadas e Zonas)')">
+                <div class="icon"></div> Mapa Tático (Com Layers)
+            </li>
+
+            <div class="menu-section">Estudos & Validações</div>
+            <li class="menu-item" onclick="loadContent(this, 'Dashboard_Estatistica_Cenarios.html', 'Auditoria Estatística (Testes de Hipótese e Bayes)')">
+                <div class="icon"></div> Validação Estatística
+            </li>
+            <li class="menu-item" onclick="loadContent(this, 'Mapa_DBSCAN_Global_Contagio.html', 'Estudo Espacial: Manchas de Contágio (DBSCAN)')">
+                <div class="icon"></div> Zonas de Contágio (DBSCAN)
+            </li>
+            <li class="menu-item" onclick="loadContent(this, 'Mapa_ROI_DBSCAN.html', 'Análise de Risco Individual por Loja')">
+                <div class="icon"></div> Risco e ROI por Loja
+            </li>
+            <li class="menu-item" onclick="loadContent(this, 'Mapa_Rotas_3Motos_Final.html', 'Cenário Reprovado: Operação com 3 Motos')">
+                <div class="icon"></div> Comparativo: 3 Motos
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            Carlos Eduardo © 2026<br>Todos os Direitos Reservados
+        </div>
+    </div>
+
+    <div class="content">
+        <div class="topbar" id="topbar-title">Panorama Financeiro: Sangramento de 2025 e Lojas Críticas</div>
+        <div class="iframe-container">
+            <iframe id="main-frame" src="Panorama_Perdas_Top5.html"></iframe>
+        </div>
+    </div>
+
+    <script>
+        function loadContent(element, url, title) {
+            let items = document.querySelectorAll('.menu-item');
+            items.forEach(item => item.classList.remove('active'));
+            element.classList.add('active');
+            document.getElementById('topbar-title').innerText = title;
+            document.getElementById('main-frame').src = url;
+        }
+    </script>
+</body>
+</html>

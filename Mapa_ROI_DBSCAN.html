@@ -1,0 +1,3032 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_cc349a007788452a842e5bd80615338d {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+    <div style="position: fixed; bottom: 30px; left: 30px; z-index:9999; font-size:13px; background:white; padding:15px; border-radius:8px; border:2px solid #2c3e50; box-shadow: 2px 2px 5px rgba(0,0,0,0.3);">
+        <b style="font-size:15px;"> Mapa de ROI e Contágio (Raio 3km)</b><br><br>
+        <i style="background:dodgerblue; width:12px; height:12px; border-radius:50%; display:inline-block; border: 1px solid #000;"></i> Loja Segura (Risco de Contágio)<br>
+        <i style="background:red; width:12px; height:12px; border-radius:50%; display:inline-block; border: 1px solid #fff;"></i> Ataque Isolado (Fora da mancha)<br>
+        <i style="background:#e74c3c; width:12px; height:12px; border-radius:50%; display:inline-block; border: 1px solid #fff;"></i> Hotspot (Mancha Criminal Ativa)<br>
+        <br><i>Círculos pontilhados cinzas mostram a área de ameaça.</i>
+    </div>
+    
+    
+            <div class="folium-map" id="map_cc349a007788452a842e5bd80615338d" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_cc349a007788452a842e5bd80615338d = L.map(
+                "map_cc349a007788452a842e5bd80615338d",
+                {
+                    center: [-23.5505, -46.6333],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 12,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_9c283bf040414bf322ff1d82846d7d78 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_9c283bf040414bf322ff1d82846d7d78.addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+            var circle_marker_cd09f47901ad2075f9a0a27d3d77d665 = L.circleMarker(
+                [-23.5479, -46.659],
+                {"bubblingMouseEvents": true, "color": "darkblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_d7acbfc82049ed71585bebbe3ef293ca = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_29acfe020163331f00209de398c69408 = $(`<div id="html_29acfe020163331f00209de398c69408" style="width: 100.0%; height: 100.0%;">Filial: 206<br>Zona: Oeste<br>Status: SEGURA<br>Atenção se estiver dentro do círculo cinza!</div>`)[0];
+                popup_d7acbfc82049ed71585bebbe3ef293ca.setContent(html_29acfe020163331f00209de398c69408);
+            
+        
+
+        circle_marker_cd09f47901ad2075f9a0a27d3d77d665.bindPopup(popup_d7acbfc82049ed71585bebbe3ef293ca)
+        ;
+
+        
+    
+    
+            circle_marker_cd09f47901ad2075f9a0a27d3d77d665.bindTooltip(
+                `<div>
+                     Filial 206 - Sem Ocorrências
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_38dd421dc633c60d1e4135c268612c22 = L.circleMarker(
+                [-23.6025, -46.6643],
+                {"bubblingMouseEvents": true, "color": "darkblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_8097cc5615c4216287bb157c00c6f77e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_879b42e5fcb1a7c7d748acf17521bcbb = $(`<div id="html_879b42e5fcb1a7c7d748acf17521bcbb" style="width: 100.0%; height: 100.0%;">Filial: 207<br>Zona: Sul<br>Status: SEGURA<br>Atenção se estiver dentro do círculo cinza!</div>`)[0];
+                popup_8097cc5615c4216287bb157c00c6f77e.setContent(html_879b42e5fcb1a7c7d748acf17521bcbb);
+            
+        
+
+        circle_marker_38dd421dc633c60d1e4135c268612c22.bindPopup(popup_8097cc5615c4216287bb157c00c6f77e)
+        ;
+
+        
+    
+    
+            circle_marker_38dd421dc633c60d1e4135c268612c22.bindTooltip(
+                `<div>
+                     Filial 207 - Sem Ocorrências
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0a8b53330cdf274409edd996854086a7 = L.circleMarker(
+                [-23.5817, -46.5852],
+                {"bubblingMouseEvents": true, "color": "darkblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_a12bea70cd622dccc1acb34de50052c9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2b1a663e6ef4f401e0feb98e7d8949e9 = $(`<div id="html_2b1a663e6ef4f401e0feb98e7d8949e9" style="width: 100.0%; height: 100.0%;">Filial: 216<br>Zona: Sul<br>Status: SEGURA<br>Atenção se estiver dentro do círculo cinza!</div>`)[0];
+                popup_a12bea70cd622dccc1acb34de50052c9.setContent(html_2b1a663e6ef4f401e0feb98e7d8949e9);
+            
+        
+
+        circle_marker_0a8b53330cdf274409edd996854086a7.bindPopup(popup_a12bea70cd622dccc1acb34de50052c9)
+        ;
+
+        
+    
+    
+            circle_marker_0a8b53330cdf274409edd996854086a7.bindTooltip(
+                `<div>
+                     Filial 216 - Sem Ocorrências
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fe71a4a70a31aa38ecaa46683630029d = L.circleMarker(
+                [-23.6135, -46.6806],
+                {"bubblingMouseEvents": true, "color": "darkblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_4829421403f52ee59e370da62523e120 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8dd9ea4920e2075435e22b7bcb8b16b9 = $(`<div id="html_8dd9ea4920e2075435e22b7bcb8b16b9" style="width: 100.0%; height: 100.0%;">Filial: 225<br>Zona: Sul<br>Status: SEGURA<br>Atenção se estiver dentro do círculo cinza!</div>`)[0];
+                popup_4829421403f52ee59e370da62523e120.setContent(html_8dd9ea4920e2075435e22b7bcb8b16b9);
+            
+        
+
+        circle_marker_fe71a4a70a31aa38ecaa46683630029d.bindPopup(popup_4829421403f52ee59e370da62523e120)
+        ;
+
+        
+    
+    
+            circle_marker_fe71a4a70a31aa38ecaa46683630029d.bindTooltip(
+                `<div>
+                     Filial 225 - Sem Ocorrências
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d90c8dd31863d77340f814d11148fbe3 = L.circleMarker(
+                [-23.5472, -46.6394],
+                {"bubblingMouseEvents": true, "color": "darkblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_dc40806fbd674577fd4919f65b87bebd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7f37f9ebd7d6ff9a7ab329446fcdb614 = $(`<div id="html_7f37f9ebd7d6ff9a7ab329446fcdb614" style="width: 100.0%; height: 100.0%;">Filial: 227<br>Zona: Oeste<br>Status: SEGURA<br>Atenção se estiver dentro do círculo cinza!</div>`)[0];
+                popup_dc40806fbd674577fd4919f65b87bebd.setContent(html_7f37f9ebd7d6ff9a7ab329446fcdb614);
+            
+        
+
+        circle_marker_d90c8dd31863d77340f814d11148fbe3.bindPopup(popup_dc40806fbd674577fd4919f65b87bebd)
+        ;
+
+        
+    
+    
+            circle_marker_d90c8dd31863d77340f814d11148fbe3.bindTooltip(
+                `<div>
+                     Filial 227 - Sem Ocorrências
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_69fae46c8e57fa9b88de1461a108d129 = L.circleMarker(
+                [-23.5463, -46.6352],
+                {"bubblingMouseEvents": true, "color": "darkblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_09c95c470c4783251a0e0c21b3d06e7f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_97151a5596186548f6dd1beeac294128 = $(`<div id="html_97151a5596186548f6dd1beeac294128" style="width: 100.0%; height: 100.0%;">Filial: 250<br>Zona: Centro<br>Status: SEGURA<br>Atenção se estiver dentro do círculo cinza!</div>`)[0];
+                popup_09c95c470c4783251a0e0c21b3d06e7f.setContent(html_97151a5596186548f6dd1beeac294128);
+            
+        
+
+        circle_marker_69fae46c8e57fa9b88de1461a108d129.bindPopup(popup_09c95c470c4783251a0e0c21b3d06e7f)
+        ;
+
+        
+    
+    
+            circle_marker_69fae46c8e57fa9b88de1461a108d129.bindTooltip(
+                `<div>
+                     Filial 250 - Sem Ocorrências
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3d8c1ee8e50592a62d0ea2887e051a6f = L.circleMarker(
+                [-23.5169, -46.5888],
+                {"bubblingMouseEvents": true, "color": "darkblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_83e8e82c5e1bf973252f09e89d655867 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_501077217661a93aa840ed7f8d032806 = $(`<div id="html_501077217661a93aa840ed7f8d032806" style="width: 100.0%; height: 100.0%;">Filial: 258<br>Zona: Norte<br>Status: SEGURA<br>Atenção se estiver dentro do círculo cinza!</div>`)[0];
+                popup_83e8e82c5e1bf973252f09e89d655867.setContent(html_501077217661a93aa840ed7f8d032806);
+            
+        
+
+        circle_marker_3d8c1ee8e50592a62d0ea2887e051a6f.bindPopup(popup_83e8e82c5e1bf973252f09e89d655867)
+        ;
+
+        
+    
+    
+            circle_marker_3d8c1ee8e50592a62d0ea2887e051a6f.bindTooltip(
+                `<div>
+                     Filial 258 - Sem Ocorrências
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_50acc28ca8903b91e65cdc70c85c7fc7 = L.circleMarker(
+                [-23.6024, -46.6144],
+                {"bubblingMouseEvents": true, "color": "darkblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_661eb8908ceb07da3419cdfac5c84a87 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_60ae7e25e4b26464b29b3bd45bd978aa = $(`<div id="html_60ae7e25e4b26464b29b3bd45bd978aa" style="width: 100.0%; height: 100.0%;">Filial: 267<br>Zona: Oeste<br>Status: SEGURA<br>Atenção se estiver dentro do círculo cinza!</div>`)[0];
+                popup_661eb8908ceb07da3419cdfac5c84a87.setContent(html_60ae7e25e4b26464b29b3bd45bd978aa);
+            
+        
+
+        circle_marker_50acc28ca8903b91e65cdc70c85c7fc7.bindPopup(popup_661eb8908ceb07da3419cdfac5c84a87)
+        ;
+
+        
+    
+    
+            circle_marker_50acc28ca8903b91e65cdc70c85c7fc7.bindTooltip(
+                `<div>
+                     Filial 267 - Sem Ocorrências
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_31943e82ccf9af3bc6d56ed803354905 = L.circleMarker(
+                [-23.5939, -46.6771],
+                {"bubblingMouseEvents": true, "color": "darkblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_0362b121291e7ee816dacde92666a12d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_edb58bf6210dd700a70a1c307e6d6a82 = $(`<div id="html_edb58bf6210dd700a70a1c307e6d6a82" style="width: 100.0%; height: 100.0%;">Filial: 348<br>Zona: Sul<br>Status: SEGURA<br>Atenção se estiver dentro do círculo cinza!</div>`)[0];
+                popup_0362b121291e7ee816dacde92666a12d.setContent(html_edb58bf6210dd700a70a1c307e6d6a82);
+            
+        
+
+        circle_marker_31943e82ccf9af3bc6d56ed803354905.bindPopup(popup_0362b121291e7ee816dacde92666a12d)
+        ;
+
+        
+    
+    
+            circle_marker_31943e82ccf9af3bc6d56ed803354905.bindTooltip(
+                `<div>
+                     Filial 348 - Sem Ocorrências
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5ded0816b15a60683a9ac2bb80c7a113 = L.circleMarker(
+                [-23.577, -46.7415],
+                {"bubblingMouseEvents": true, "color": "darkblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_ed502b87c49312c85df745803d120ef3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ea6059ac6f4a79491b21fd49bdd62763 = $(`<div id="html_ea6059ac6f4a79491b21fd49bdd62763" style="width: 100.0%; height: 100.0%;">Filial: 405<br>Zona: Oeste<br>Status: SEGURA<br>Atenção se estiver dentro do círculo cinza!</div>`)[0];
+                popup_ed502b87c49312c85df745803d120ef3.setContent(html_ea6059ac6f4a79491b21fd49bdd62763);
+            
+        
+
+        circle_marker_5ded0816b15a60683a9ac2bb80c7a113.bindPopup(popup_ed502b87c49312c85df745803d120ef3)
+        ;
+
+        
+    
+    
+            circle_marker_5ded0816b15a60683a9ac2bb80c7a113.bindTooltip(
+                `<div>
+                     Filial 405 - Sem Ocorrências
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c528f6a1082ab101180874d324ebed77 = L.circleMarker(
+                [-23.5785, -46.6238],
+                {"bubblingMouseEvents": true, "color": "darkblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_ecc68f7da2151dd64cacd9373942d3b2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9d5a948778cefa411d6aa2dad85ca0ad = $(`<div id="html_9d5a948778cefa411d6aa2dad85ca0ad" style="width: 100.0%; height: 100.0%;">Filial: 437<br>Zona: Sul<br>Status: SEGURA<br>Atenção se estiver dentro do círculo cinza!</div>`)[0];
+                popup_ecc68f7da2151dd64cacd9373942d3b2.setContent(html_9d5a948778cefa411d6aa2dad85ca0ad);
+            
+        
+
+        circle_marker_c528f6a1082ab101180874d324ebed77.bindPopup(popup_ecc68f7da2151dd64cacd9373942d3b2)
+        ;
+
+        
+    
+    
+            circle_marker_c528f6a1082ab101180874d324ebed77.bindTooltip(
+                `<div>
+                     Filial 437 - Sem Ocorrências
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_81ef874a11451e685387543c3204d1a3 = L.circleMarker(
+                [-23.6072, -46.6933],
+                {"bubblingMouseEvents": true, "color": "darkblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_b36a89ce4518f9e69befcc1ef5421ba9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ab50172dbe2d2ff72bf7ac82d9f60ee8 = $(`<div id="html_ab50172dbe2d2ff72bf7ac82d9f60ee8" style="width: 100.0%; height: 100.0%;">Filial: 452<br>Zona: Sul<br>Status: SEGURA<br>Atenção se estiver dentro do círculo cinza!</div>`)[0];
+                popup_b36a89ce4518f9e69befcc1ef5421ba9.setContent(html_ab50172dbe2d2ff72bf7ac82d9f60ee8);
+            
+        
+
+        circle_marker_81ef874a11451e685387543c3204d1a3.bindPopup(popup_b36a89ce4518f9e69befcc1ef5421ba9)
+        ;
+
+        
+    
+    
+            circle_marker_81ef874a11451e685387543c3204d1a3.bindTooltip(
+                `<div>
+                     Filial 452 - Sem Ocorrências
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1fec94514f4f862a349424714d5526f4 = L.circleMarker(
+                [-23.4846, -46.4297],
+                {"bubblingMouseEvents": true, "color": "darkblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_c992c4c8990529dc0d4031ed94a7b9c1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1037eefea1fb0c9721da3cb2c049c8ad = $(`<div id="html_1037eefea1fb0c9721da3cb2c049c8ad" style="width: 100.0%; height: 100.0%;">Filial: 490<br>Zona: Norte<br>Status: SEGURA<br>Atenção se estiver dentro do círculo cinza!</div>`)[0];
+                popup_c992c4c8990529dc0d4031ed94a7b9c1.setContent(html_1037eefea1fb0c9721da3cb2c049c8ad);
+            
+        
+
+        circle_marker_1fec94514f4f862a349424714d5526f4.bindPopup(popup_c992c4c8990529dc0d4031ed94a7b9c1)
+        ;
+
+        
+    
+    
+            circle_marker_1fec94514f4f862a349424714d5526f4.bindTooltip(
+                `<div>
+                     Filial 490 - Sem Ocorrências
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_15499bb9962fd2faf02988d8d4a0d583 = L.circleMarker(
+                [-23.6253, -46.765],
+                {"bubblingMouseEvents": true, "color": "darkblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_3553a0a8e43dbc1a48fe5960367d95b1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a772ec158b6dc58a015b16cb9d587adc = $(`<div id="html_a772ec158b6dc58a015b16cb9d587adc" style="width: 100.0%; height: 100.0%;">Filial: 502<br>Zona: Norte<br>Status: SEGURA<br>Atenção se estiver dentro do círculo cinza!</div>`)[0];
+                popup_3553a0a8e43dbc1a48fe5960367d95b1.setContent(html_a772ec158b6dc58a015b16cb9d587adc);
+            
+        
+
+        circle_marker_15499bb9962fd2faf02988d8d4a0d583.bindPopup(popup_3553a0a8e43dbc1a48fe5960367d95b1)
+        ;
+
+        
+    
+    
+            circle_marker_15499bb9962fd2faf02988d8d4a0d583.bindTooltip(
+                `<div>
+                     Filial 502 - Sem Ocorrências
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_19c8757aadb114b7d7e597b30acfa665 = L.circleMarker(
+                [-23.5867, -46.6429],
+                {"bubblingMouseEvents": true, "color": "darkblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_42298881e6c6e6c09ab82516059d20b6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1f40e5ea8ccef54bcb9eb98b9d157cb1 = $(`<div id="html_1f40e5ea8ccef54bcb9eb98b9d157cb1" style="width: 100.0%; height: 100.0%;">Filial: 729<br>Zona: Sul<br>Status: SEGURA<br>Atenção se estiver dentro do círculo cinza!</div>`)[0];
+                popup_42298881e6c6e6c09ab82516059d20b6.setContent(html_1f40e5ea8ccef54bcb9eb98b9d157cb1);
+            
+        
+
+        circle_marker_19c8757aadb114b7d7e597b30acfa665.bindPopup(popup_42298881e6c6e6c09ab82516059d20b6)
+        ;
+
+        
+    
+    
+            circle_marker_19c8757aadb114b7d7e597b30acfa665.bindTooltip(
+                `<div>
+                     Filial 729 - Sem Ocorrências
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b4cdaad7a37a44c41df06ef0284a43f0 = L.circleMarker(
+                [-23.5326, -46.6489],
+                {"bubblingMouseEvents": true, "color": "darkblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_ebf92b9d6525ea9d6b474cf00ced7802 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0184f911ad8601839ce38d86c77e4548 = $(`<div id="html_0184f911ad8601839ce38d86c77e4548" style="width: 100.0%; height: 100.0%;">Filial: 917<br>Zona: Oeste<br>Status: SEGURA<br>Atenção se estiver dentro do círculo cinza!</div>`)[0];
+                popup_ebf92b9d6525ea9d6b474cf00ced7802.setContent(html_0184f911ad8601839ce38d86c77e4548);
+            
+        
+
+        circle_marker_b4cdaad7a37a44c41df06ef0284a43f0.bindPopup(popup_ebf92b9d6525ea9d6b474cf00ced7802)
+        ;
+
+        
+    
+    
+            circle_marker_b4cdaad7a37a44c41df06ef0284a43f0.bindTooltip(
+                `<div>
+                     Filial 917 - Sem Ocorrências
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7d76b52a3a48e195a11a2871e0184b90 = L.circleMarker(
+                [-23.5684, -46.756],
+                {"bubblingMouseEvents": true, "color": "darkblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_5660d0a41118f340fa9c238e597039a2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_31d58398541003220055089e67f4cc22 = $(`<div id="html_31d58398541003220055089e67f4cc22" style="width: 100.0%; height: 100.0%;">Filial: 919<br>Zona: Oeste<br>Status: SEGURA<br>Atenção se estiver dentro do círculo cinza!</div>`)[0];
+                popup_5660d0a41118f340fa9c238e597039a2.setContent(html_31d58398541003220055089e67f4cc22);
+            
+        
+
+        circle_marker_7d76b52a3a48e195a11a2871e0184b90.bindPopup(popup_5660d0a41118f340fa9c238e597039a2)
+        ;
+
+        
+    
+    
+            circle_marker_7d76b52a3a48e195a11a2871e0184b90.bindTooltip(
+                `<div>
+                     Filial 919 - Sem Ocorrências
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1b4b00721440c2d4daa275cc44e0b6e3 = L.circleMarker(
+                [-23.6055, -46.6728],
+                {"bubblingMouseEvents": true, "color": "darkblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_fb1c50910a6469b49795b696286842ff = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0b11b415856b9acc95e5aa968b632bab = $(`<div id="html_0b11b415856b9acc95e5aa968b632bab" style="width: 100.0%; height: 100.0%;">Filial: 7394<br>Zona: Sul<br>Status: SEGURA<br>Atenção se estiver dentro do círculo cinza!</div>`)[0];
+                popup_fb1c50910a6469b49795b696286842ff.setContent(html_0b11b415856b9acc95e5aa968b632bab);
+            
+        
+
+        circle_marker_1b4b00721440c2d4daa275cc44e0b6e3.bindPopup(popup_fb1c50910a6469b49795b696286842ff)
+        ;
+
+        
+    
+    
+            circle_marker_1b4b00721440c2d4daa275cc44e0b6e3.bindTooltip(
+                `<div>
+                     Filial 7394 - Sem Ocorrências
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c2782e0b25be321a5e2a9db3e5afe6cf = L.circleMarker(
+                [-23.5776, -46.6404],
+                {"bubblingMouseEvents": true, "color": "darkblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_0dc5bfa8b666ff3dbbaf2953d267f72c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b652b638867fc747f08e0407a8eee44e = $(`<div id="html_b652b638867fc747f08e0407a8eee44e" style="width: 100.0%; height: 100.0%;">Filial: 7416<br>Zona: Sul<br>Status: SEGURA<br>Atenção se estiver dentro do círculo cinza!</div>`)[0];
+                popup_0dc5bfa8b666ff3dbbaf2953d267f72c.setContent(html_b652b638867fc747f08e0407a8eee44e);
+            
+        
+
+        circle_marker_c2782e0b25be321a5e2a9db3e5afe6cf.bindPopup(popup_0dc5bfa8b666ff3dbbaf2953d267f72c)
+        ;
+
+        
+    
+    
+            circle_marker_c2782e0b25be321a5e2a9db3e5afe6cf.bindTooltip(
+                `<div>
+                     Filial 7416 - Sem Ocorrências
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_102427eb5f75ed37d951ec5dd6feda54 = L.circleMarker(
+                [-23.5668, -46.6489],
+                {"bubblingMouseEvents": true, "color": "darkblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_c406cdf6cf14018fafdc01c33772b135 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_075aed84804dec29f30e0ed55922098f = $(`<div id="html_075aed84804dec29f30e0ed55922098f" style="width: 100.0%; height: 100.0%;">Filial: 7427<br>Zona: Sul<br>Status: SEGURA<br>Atenção se estiver dentro do círculo cinza!</div>`)[0];
+                popup_c406cdf6cf14018fafdc01c33772b135.setContent(html_075aed84804dec29f30e0ed55922098f);
+            
+        
+
+        circle_marker_102427eb5f75ed37d951ec5dd6feda54.bindPopup(popup_c406cdf6cf14018fafdc01c33772b135)
+        ;
+
+        
+    
+    
+            circle_marker_102427eb5f75ed37d951ec5dd6feda54.bindTooltip(
+                `<div>
+                     Filial 7427 - Sem Ocorrências
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d87d9a9aab237015bea61ed59ab801fa = L.circleMarker(
+                [-23.5006, -46.5893],
+                {"bubblingMouseEvents": true, "color": "darkblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_6e0f2c39998f8e6558263836eb22b346 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_961f9d6f855a3f17392425d3e13cb6ef = $(`<div id="html_961f9d6f855a3f17392425d3e13cb6ef" style="width: 100.0%; height: 100.0%;">Filial: 7428<br>Zona: Norte<br>Status: SEGURA<br>Atenção se estiver dentro do círculo cinza!</div>`)[0];
+                popup_6e0f2c39998f8e6558263836eb22b346.setContent(html_961f9d6f855a3f17392425d3e13cb6ef);
+            
+        
+
+        circle_marker_d87d9a9aab237015bea61ed59ab801fa.bindPopup(popup_6e0f2c39998f8e6558263836eb22b346)
+        ;
+
+        
+    
+    
+            circle_marker_d87d9a9aab237015bea61ed59ab801fa.bindTooltip(
+                `<div>
+                     Filial 7428 - Sem Ocorrências
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_074d4bdeaae79b606a47006e7c81cb64 = L.circleMarker(
+                [-23.5768, -46.6499],
+                {"bubblingMouseEvents": true, "color": "darkblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_875f930f831b9b3de851138984731a89 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6f96aa426a04126073842c95e9e870f2 = $(`<div id="html_6f96aa426a04126073842c95e9e870f2" style="width: 100.0%; height: 100.0%;">Filial: 7439<br>Zona: Sul<br>Status: SEGURA<br>Atenção se estiver dentro do círculo cinza!</div>`)[0];
+                popup_875f930f831b9b3de851138984731a89.setContent(html_6f96aa426a04126073842c95e9e870f2);
+            
+        
+
+        circle_marker_074d4bdeaae79b606a47006e7c81cb64.bindPopup(popup_875f930f831b9b3de851138984731a89)
+        ;
+
+        
+    
+    
+            circle_marker_074d4bdeaae79b606a47006e7c81cb64.bindTooltip(
+                `<div>
+                     Filial 7439 - Sem Ocorrências
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_240b2fc25b5e0c9a0ab48999b7b6d6b1 = L.circleMarker(
+                [-23.585, -46.6365],
+                {"bubblingMouseEvents": true, "color": "darkblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_f4d1a43e27c664e7f07902222474094e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3b39a7939351c3698979b59357bb0248 = $(`<div id="html_3b39a7939351c3698979b59357bb0248" style="width: 100.0%; height: 100.0%;">Filial: 7445<br>Zona: Sul<br>Status: SEGURA<br>Atenção se estiver dentro do círculo cinza!</div>`)[0];
+                popup_f4d1a43e27c664e7f07902222474094e.setContent(html_3b39a7939351c3698979b59357bb0248);
+            
+        
+
+        circle_marker_240b2fc25b5e0c9a0ab48999b7b6d6b1.bindPopup(popup_f4d1a43e27c664e7f07902222474094e)
+        ;
+
+        
+    
+    
+            circle_marker_240b2fc25b5e0c9a0ab48999b7b6d6b1.bindTooltip(
+                `<div>
+                     Filial 7445 - Sem Ocorrências
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_682e1348b67bedb883890b2a5e25d3f9 = L.circleMarker(
+                [-23.5429, -46.6514],
+                {"bubblingMouseEvents": true, "color": "darkblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_c62c050a8f3cc26b17cb33001a1bac49 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3e93e893eceaa8b3b8af312c53742149 = $(`<div id="html_3e93e893eceaa8b3b8af312c53742149" style="width: 100.0%; height: 100.0%;">Filial: 7465<br>Zona: Oeste<br>Status: SEGURA<br>Atenção se estiver dentro do círculo cinza!</div>`)[0];
+                popup_c62c050a8f3cc26b17cb33001a1bac49.setContent(html_3e93e893eceaa8b3b8af312c53742149);
+            
+        
+
+        circle_marker_682e1348b67bedb883890b2a5e25d3f9.bindPopup(popup_c62c050a8f3cc26b17cb33001a1bac49)
+        ;
+
+        
+    
+    
+            circle_marker_682e1348b67bedb883890b2a5e25d3f9.bindTooltip(
+                `<div>
+                     Filial 7465 - Sem Ocorrências
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9d50dfbcd8d1ed8f4a4c526aa0839e1f = L.circleMarker(
+                [-23.5862, -46.641],
+                {"bubblingMouseEvents": true, "color": "darkblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_21e09e396607bacd2233b14c5fcc6db4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0199699a22a6182dc96e8e336f12344a = $(`<div id="html_0199699a22a6182dc96e8e336f12344a" style="width: 100.0%; height: 100.0%;">Filial: 7471<br>Zona: Sul<br>Status: SEGURA<br>Atenção se estiver dentro do círculo cinza!</div>`)[0];
+                popup_21e09e396607bacd2233b14c5fcc6db4.setContent(html_0199699a22a6182dc96e8e336f12344a);
+            
+        
+
+        circle_marker_9d50dfbcd8d1ed8f4a4c526aa0839e1f.bindPopup(popup_21e09e396607bacd2233b14c5fcc6db4)
+        ;
+
+        
+    
+    
+            circle_marker_9d50dfbcd8d1ed8f4a4c526aa0839e1f.bindTooltip(
+                `<div>
+                     Filial 7471 - Sem Ocorrências
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cf9db831d2f2f5f2f7287c664896432c = L.circleMarker(
+                [-23.5033, -46.6394],
+                {"bubblingMouseEvents": true, "color": "darkblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_9951f9facfc06ac14fafc97096dc216a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2c29ec2031246d2192223c83cab546e9 = $(`<div id="html_2c29ec2031246d2192223c83cab546e9" style="width: 100.0%; height: 100.0%;">Filial: 7478<br>Zona: Leste<br>Status: SEGURA<br>Atenção se estiver dentro do círculo cinza!</div>`)[0];
+                popup_9951f9facfc06ac14fafc97096dc216a.setContent(html_2c29ec2031246d2192223c83cab546e9);
+            
+        
+
+        circle_marker_cf9db831d2f2f5f2f7287c664896432c.bindPopup(popup_9951f9facfc06ac14fafc97096dc216a)
+        ;
+
+        
+    
+    
+            circle_marker_cf9db831d2f2f5f2f7287c664896432c.bindTooltip(
+                `<div>
+                     Filial 7478 - Sem Ocorrências
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3748acf992195b184d8daa7ad3d64a66 = L.circleMarker(
+                [-23.5263, -46.732],
+                {"bubblingMouseEvents": true, "color": "darkblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_5ce3902d2b6ffc1b3a1c43525ace29c7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_dc7d0ce5c81770c78fa95b0212b7ae52 = $(`<div id="html_dc7d0ce5c81770c78fa95b0212b7ae52" style="width: 100.0%; height: 100.0%;">Filial: 7486<br>Zona: Sul<br>Status: SEGURA<br>Atenção se estiver dentro do círculo cinza!</div>`)[0];
+                popup_5ce3902d2b6ffc1b3a1c43525ace29c7.setContent(html_dc7d0ce5c81770c78fa95b0212b7ae52);
+            
+        
+
+        circle_marker_3748acf992195b184d8daa7ad3d64a66.bindPopup(popup_5ce3902d2b6ffc1b3a1c43525ace29c7)
+        ;
+
+        
+    
+    
+            circle_marker_3748acf992195b184d8daa7ad3d64a66.bindTooltip(
+                `<div>
+                     Filial 7486 - Sem Ocorrências
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_db4f953766dd221b710551ab3d382158 = L.circleMarker(
+                [-23.5711, -46.6345],
+                {"bubblingMouseEvents": true, "color": "darkblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_2c587688bf4f148ce7f83f1d58481e05 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bb1cfce73734cf9baadbe0ae7c8fb341 = $(`<div id="html_bb1cfce73734cf9baadbe0ae7c8fb341" style="width: 100.0%; height: 100.0%;">Filial: 7490<br>Zona: Sul<br>Status: SEGURA<br>Atenção se estiver dentro do círculo cinza!</div>`)[0];
+                popup_2c587688bf4f148ce7f83f1d58481e05.setContent(html_bb1cfce73734cf9baadbe0ae7c8fb341);
+            
+        
+
+        circle_marker_db4f953766dd221b710551ab3d382158.bindPopup(popup_2c587688bf4f148ce7f83f1d58481e05)
+        ;
+
+        
+    
+    
+            circle_marker_db4f953766dd221b710551ab3d382158.bindTooltip(
+                `<div>
+                     Filial 7490 - Sem Ocorrências
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4305f97ca6ad9832b6b4d80d75976474 = L.circleMarker(
+                [-23.5259, -46.6962],
+                {"bubblingMouseEvents": true, "color": "darkblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_21f90a558a0981ba3fc1d59b139bd57e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4bf64b1b0a652e020ae699accbbd8b24 = $(`<div id="html_4bf64b1b0a652e020ae699accbbd8b24" style="width: 100.0%; height: 100.0%;">Filial: 7496<br>Zona: Oeste<br>Status: SEGURA<br>Atenção se estiver dentro do círculo cinza!</div>`)[0];
+                popup_21f90a558a0981ba3fc1d59b139bd57e.setContent(html_4bf64b1b0a652e020ae699accbbd8b24);
+            
+        
+
+        circle_marker_4305f97ca6ad9832b6b4d80d75976474.bindPopup(popup_21f90a558a0981ba3fc1d59b139bd57e)
+        ;
+
+        
+    
+    
+            circle_marker_4305f97ca6ad9832b6b4d80d75976474.bindTooltip(
+                `<div>
+                     Filial 7496 - Sem Ocorrências
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d67662d80920a7daa7e7779d55a22f4f = L.circleMarker(
+                [-23.4662, -46.5841],
+                {"bubblingMouseEvents": true, "color": "darkblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_495da6a384d40a86ab383f17744cb9ca = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9236d556e6b07474926de5f217ea25b6 = $(`<div id="html_9236d556e6b07474926de5f217ea25b6" style="width: 100.0%; height: 100.0%;">Filial: 7518<br>Zona: Norte<br>Status: SEGURA<br>Atenção se estiver dentro do círculo cinza!</div>`)[0];
+                popup_495da6a384d40a86ab383f17744cb9ca.setContent(html_9236d556e6b07474926de5f217ea25b6);
+            
+        
+
+        circle_marker_d67662d80920a7daa7e7779d55a22f4f.bindPopup(popup_495da6a384d40a86ab383f17744cb9ca)
+        ;
+
+        
+    
+    
+            circle_marker_d67662d80920a7daa7e7779d55a22f4f.bindTooltip(
+                `<div>
+                     Filial 7518 - Sem Ocorrências
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_01e92aab6d1373eec7847b676bd0476b = L.circleMarker(
+                [-23.6242, -46.703],
+                {"bubblingMouseEvents": true, "color": "darkblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_fafdde451d9581caf03fc68be4cb9992 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1af08e7069acfc5b4ecbae42b8d9c8ee = $(`<div id="html_1af08e7069acfc5b4ecbae42b8d9c8ee" style="width: 100.0%; height: 100.0%;">Filial: 7526<br>Zona: Sul<br>Status: SEGURA<br>Atenção se estiver dentro do círculo cinza!</div>`)[0];
+                popup_fafdde451d9581caf03fc68be4cb9992.setContent(html_1af08e7069acfc5b4ecbae42b8d9c8ee);
+            
+        
+
+        circle_marker_01e92aab6d1373eec7847b676bd0476b.bindPopup(popup_fafdde451d9581caf03fc68be4cb9992)
+        ;
+
+        
+    
+    
+            circle_marker_01e92aab6d1373eec7847b676bd0476b.bindTooltip(
+                `<div>
+                     Filial 7526 - Sem Ocorrências
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a565eee58ac3205f9c864a55e60632ad = L.circleMarker(
+                [-23.4817, -46.6219],
+                {"bubblingMouseEvents": true, "color": "darkblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_e6f9d1c1565b06546c58f409c741f4ac = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_05f10e5d8dc653df4fb65ad986a7204f = $(`<div id="html_05f10e5d8dc653df4fb65ad986a7204f" style="width: 100.0%; height: 100.0%;">Filial: 1079<br>Zona: Leste<br>Status: SEGURA<br>Atenção se estiver dentro do círculo cinza!</div>`)[0];
+                popup_e6f9d1c1565b06546c58f409c741f4ac.setContent(html_05f10e5d8dc653df4fb65ad986a7204f);
+            
+        
+
+        circle_marker_a565eee58ac3205f9c864a55e60632ad.bindPopup(popup_e6f9d1c1565b06546c58f409c741f4ac)
+        ;
+
+        
+    
+    
+            circle_marker_a565eee58ac3205f9c864a55e60632ad.bindTooltip(
+                `<div>
+                     Filial 1079 - Sem Ocorrências
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_db7ad68f871aec1655f02ea07f909749 = L.circleMarker(
+                [-23.7566, -46.7074],
+                {"bubblingMouseEvents": true, "color": "darkblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_3ba95e96457f136ce2a465f5f5598547 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_337c2a8e92d4c65f922120fc8d107762 = $(`<div id="html_337c2a8e92d4c65f922120fc8d107762" style="width: 100.0%; height: 100.0%;">Filial: 1347<br>Zona: Sul<br>Status: SEGURA<br>Atenção se estiver dentro do círculo cinza!</div>`)[0];
+                popup_3ba95e96457f136ce2a465f5f5598547.setContent(html_337c2a8e92d4c65f922120fc8d107762);
+            
+        
+
+        circle_marker_db7ad68f871aec1655f02ea07f909749.bindPopup(popup_3ba95e96457f136ce2a465f5f5598547)
+        ;
+
+        
+    
+    
+            circle_marker_db7ad68f871aec1655f02ea07f909749.bindTooltip(
+                `<div>
+                     Filial 1347 - Sem Ocorrências
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_c7c3c3b44d7373c337a5752b27bb51be = L.circle(
+                [-23.5467, -46.5413],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": "5, 5", "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3000, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+            circle_c7c3c3b44d7373c337a5752b27bb51be.bindTooltip(
+                `<div>
+                     Raio de Ameaça (3km) da Loja 204
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_dc12e03d32d197af746c7d5bfef1c6d4 = L.circle(
+                [-23.5214, -46.7046],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": "5, 5", "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3000, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+            circle_dc12e03d32d197af746c7d5bfef1c6d4.bindTooltip(
+                `<div>
+                     Raio de Ameaça (3km) da Loja 209
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_c5532794b697394547e7ccbcad23e435 = L.circle(
+                [-23.5706, -46.7098],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": "5, 5", "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3000, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+            circle_c5532794b697394547e7ccbcad23e435.bindTooltip(
+                `<div>
+                     Raio de Ameaça (3km) da Loja 210
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_db7387f30e1243e96074f43ed553cd15 = L.circle(
+                [-23.614, -46.5036],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": "5, 5", "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3000, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+            circle_db7387f30e1243e96074f43ed553cd15.bindTooltip(
+                `<div>
+                     Raio de Ameaça (3km) da Loja 211
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_584cfc59db018b574e9d64e142107fcf = L.circle(
+                [-23.5343, -46.6657],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": "5, 5", "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3000, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+            circle_584cfc59db018b574e9d64e142107fcf.bindTooltip(
+                `<div>
+                     Raio de Ameaça (3km) da Loja 214
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_8a49f0695012900de880322218c4d04e = L.circle(
+                [-23.5246, -46.5477],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": "5, 5", "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3000, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+            circle_8a49f0695012900de880322218c4d04e.bindTooltip(
+                `<div>
+                     Raio de Ameaça (3km) da Loja 217
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_1e1a4c26015330d1400a1ac8adb31e8f = L.circle(
+                [-23.6202, -46.6739],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": "5, 5", "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3000, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+            circle_1e1a4c26015330d1400a1ac8adb31e8f.bindTooltip(
+                `<div>
+                     Raio de Ameaça (3km) da Loja 218
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_07fd1da5e6ece3d79f3065cc9cfcd5aa = L.circle(
+                [-23.5668, -46.6648],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": "5, 5", "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3000, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+            circle_07fd1da5e6ece3d79f3065cc9cfcd5aa.bindTooltip(
+                `<div>
+                     Raio de Ameaça (3km) da Loja 275
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_2bdee986d138cb1a60ab5576f0b96e6d = L.circle(
+                [-23.5491, -46.568],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": "5, 5", "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3000, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+            circle_2bdee986d138cb1a60ab5576f0b96e6d.bindTooltip(
+                `<div>
+                     Raio de Ameaça (3km) da Loja 277
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_4c1bfa25f39612c50e2e28529d91bfad = L.circle(
+                [-23.5366, -46.4546],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": "5, 5", "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3000, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+            circle_4c1bfa25f39612c50e2e28529d91bfad.bindTooltip(
+                `<div>
+                     Raio de Ameaça (3km) da Loja 418
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_6aedb6cf13aa973879e69c793d8ed563 = L.circle(
+                [-23.53955, -46.45515],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": "5, 5", "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3000, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+            circle_6aedb6cf13aa973879e69c793d8ed563.bindTooltip(
+                `<div>
+                     Raio de Ameaça (3km) da Loja 474
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_a320b986f7aeedb219e4ab72d7fb8a64 = L.circle(
+                [-23.5679, -46.693],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": "5, 5", "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3000, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+            circle_a320b986f7aeedb219e4ab72d7fb8a64.bindTooltip(
+                `<div>
+                     Raio de Ameaça (3km) da Loja 475
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_cdd96041479c616ced18593a082a9b57 = L.circle(
+                [-23.5953, -46.601],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": "5, 5", "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3000, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+            circle_cdd96041479c616ced18593a082a9b57.bindTooltip(
+                `<div>
+                     Raio de Ameaça (3km) da Loja 543
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_8c40d325a9c5522ee17001494046ed56 = L.circle(
+                [-23.5406, -46.5915],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": "5, 5", "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3000, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+            circle_8c40d325a9c5522ee17001494046ed56.bindTooltip(
+                `<div>
+                     Raio de Ameaça (3km) da Loja 634
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_9f946e03fa4c9ee6628c4b5d6f6084f7 = L.circle(
+                [-23.5248, -46.6909],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": "5, 5", "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3000, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+            circle_9f946e03fa4c9ee6628c4b5d6f6084f7.bindTooltip(
+                `<div>
+                     Raio de Ameaça (3km) da Loja 685
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_00b221656e7c39973cb93d0e30039093 = L.circle(
+                [-23.5969, -46.6099],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": "5, 5", "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3000, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+            circle_00b221656e7c39973cb93d0e30039093.bindTooltip(
+                `<div>
+                     Raio de Ameaça (3km) da Loja 896
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_8da3c5a65cbf80c9b385c14be221a120 = L.circle(
+                [-23.6318, -46.7049],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": "5, 5", "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3000, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+            circle_8da3c5a65cbf80c9b385c14be221a120.bindTooltip(
+                `<div>
+                     Raio de Ameaça (3km) da Loja 982
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_02b53d5a2718ef8eea2c579950afea38 = L.circle(
+                [-23.551, -46.7485],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": "5, 5", "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3000, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+            circle_02b53d5a2718ef8eea2c579950afea38.bindTooltip(
+                `<div>
+                     Raio de Ameaça (3km) da Loja 1062
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_7cb6be14cfb893077ae9f40c13689617 = L.circle(
+                [-23.48, -46.6074],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": "5, 5", "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3000, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+            circle_7cb6be14cfb893077ae9f40c13689617.bindTooltip(
+                `<div>
+                     Raio de Ameaça (3km) da Loja 1125
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_8a3c2971cb8ff4610917da05641ab46d = L.circle(
+                [-23.6583, -46.6983],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": "5, 5", "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3000, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+            circle_8a3c2971cb8ff4610917da05641ab46d.bindTooltip(
+                `<div>
+                     Raio de Ameaça (3km) da Loja 1182
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_8d8ebe3977d6a59cece514a960bee05c = L.circle(
+                [-23.5549, -46.6048],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": "5, 5", "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3000, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+            circle_8d8ebe3977d6a59cece514a960bee05c.bindTooltip(
+                `<div>
+                     Raio de Ameaça (3km) da Loja 1199
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_b3bc30b92b0346552706c6cf3bb990ea = L.circle(
+                [-23.5928, -46.546],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": "5, 5", "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3000, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+            circle_b3bc30b92b0346552706c6cf3bb990ea.bindTooltip(
+                `<div>
+                     Raio de Ameaça (3km) da Loja 7392
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_48a2e6a9e24b68f8808510b2806fdffb = L.circle(
+                [-23.5797, -46.642],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": "5, 5", "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3000, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+            circle_48a2e6a9e24b68f8808510b2806fdffb.bindTooltip(
+                `<div>
+                     Raio de Ameaça (3km) da Loja 7393
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_b9cbe2be69f6cae4752f00e19490f5e2 = L.circle(
+                [-23.5631, -46.6869],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": "5, 5", "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3000, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+            circle_b9cbe2be69f6cae4752f00e19490f5e2.bindTooltip(
+                `<div>
+                     Raio de Ameaça (3km) da Loja 7414
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_b5624f993e791df08725b1de157d0818 = L.circle(
+                [-23.5478, -46.5553],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": "5, 5", "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3000, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+            circle_b5624f993e791df08725b1de157d0818.bindTooltip(
+                `<div>
+                     Raio de Ameaça (3km) da Loja 7422
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_d84d6a207a7d8fb84c0992b16adac65b = L.circle(
+                [-23.5789, -46.6855],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": "5, 5", "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3000, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+            circle_d84d6a207a7d8fb84c0992b16adac65b.bindTooltip(
+                `<div>
+                     Raio de Ameaça (3km) da Loja 7446
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_14419a242c4216f99a7b5fbe9b402ccd = L.circle(
+                [-23.635, -46.7355],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": "5, 5", "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3000, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+            circle_14419a242c4216f99a7b5fbe9b402ccd.bindTooltip(
+                `<div>
+                     Raio de Ameaça (3km) da Loja 7457
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_1d741e80dc7a3139dc253e4a4b60441b = L.circle(
+                [-23.5213, -46.7119],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": "5, 5", "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3000, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+            circle_1d741e80dc7a3139dc253e4a4b60441b.bindTooltip(
+                `<div>
+                     Raio de Ameaça (3km) da Loja 7459
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_2fd28a10d1bab6ec6f950540dd6010a0 = L.circle(
+                [-23.5433, -46.5588],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": "5, 5", "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3000, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+            circle_2fd28a10d1bab6ec6f950540dd6010a0.bindTooltip(
+                `<div>
+                     Raio de Ameaça (3km) da Loja 7468
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_44a0f3939a151e19b9ad3568605659c2 = L.circle(
+                [-23.4835, -46.6184],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": "5, 5", "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3000, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+            circle_44a0f3939a151e19b9ad3568605659c2.bindTooltip(
+                `<div>
+                     Raio de Ameaça (3km) da Loja 7477
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_f1a96a18602352f2ca78ba9138741fbc = L.circle(
+                [-23.6495, -46.6703],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": "5, 5", "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3000, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+            circle_f1a96a18602352f2ca78ba9138741fbc.bindTooltip(
+                `<div>
+                     Raio de Ameaça (3km) da Loja 7479
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_008ee8e8c739eb506ca372c14b9fc509 = L.circle(
+                [-23.5858, -46.569],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": "5, 5", "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3000, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+            circle_008ee8e8c739eb506ca372c14b9fc509.bindTooltip(
+                `<div>
+                     Raio de Ameaça (3km) da Loja 7488
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_12d80a33b5d5809098ab880597a25d77 = L.circle(
+                [-23.557, -46.5928],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": "5, 5", "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3000, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+            circle_12d80a33b5d5809098ab880597a25d77.bindTooltip(
+                `<div>
+                     Raio de Ameaça (3km) da Loja 7502
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_fb83e8590281a786167ab97d71a92e41 = L.circle(
+                [-23.537, -46.5753],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": "5, 5", "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3000, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+            circle_fb83e8590281a786167ab97d71a92e41.bindTooltip(
+                `<div>
+                     Raio de Ameaça (3km) da Loja 7503
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_581a5a6a5912552cc114a7c24a2e8433 = L.circle(
+                [-23.5634, -46.591],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": "5, 5", "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3000, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+            circle_581a5a6a5912552cc114a7c24a2e8433.bindTooltip(
+                `<div>
+                     Raio de Ameaça (3km) da Loja 7505
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_4585ecc6dc4b364f5c504b88864fcafa = L.circle(
+                [-23.5828, -46.649],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": "5, 5", "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3000, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+            circle_4585ecc6dc4b364f5c504b88864fcafa.bindTooltip(
+                `<div>
+                     Raio de Ameaça (3km) da Loja 7519
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_6542474258857e422463b7af07c6f64d = L.polygon(
+                [[-23.5467, -46.5413], [-23.5634, -46.591], [-23.5549, -46.6048], [-23.5406, -46.5915], [-23.5246, -46.5477]],
+                {"bubblingMouseEvents": true, "color": "#e74c3c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e74c3c", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_4d49d94eccb54615e8eeb3f8b02a9764 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_69b1e3247c6808a14f7f53c273d243ac = $(`<div id="html_69b1e3247c6808a14f7f53c273d243ac" style="width: 100.0%; height: 100.0%;"><b>HOTSPOT CONFIRMADO</b><br>Mancha Criminal 1</div>`)[0];
+                popup_4d49d94eccb54615e8eeb3f8b02a9764.setContent(html_69b1e3247c6808a14f7f53c273d243ac);
+            
+        
+
+        polygon_6542474258857e422463b7af07c6f64d.bindPopup(popup_4d49d94eccb54615e8eeb3f8b02a9764)
+        ;
+
+        
+    
+    
+            var polygon_ff42085c2dc1728b2a708773ab64f58a = L.polygon(
+                [[-23.5343, -46.6657], [-23.5213, -46.7119], [-23.5214, -46.7046], [-23.5248, -46.6909]],
+                {"bubblingMouseEvents": true, "color": "#9b59b6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9b59b6", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_dbbd161cd7e68e77cddaa6bd83669f89 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9bd3f901c4e6a1b91b386e30b010f9a4 = $(`<div id="html_9bd3f901c4e6a1b91b386e30b010f9a4" style="width: 100.0%; height: 100.0%;"><b>HOTSPOT CONFIRMADO</b><br>Mancha Criminal 2</div>`)[0];
+                popup_dbbd161cd7e68e77cddaa6bd83669f89.setContent(html_9bd3f901c4e6a1b91b386e30b010f9a4);
+            
+        
+
+        polygon_ff42085c2dc1728b2a708773ab64f58a.bindPopup(popup_dbbd161cd7e68e77cddaa6bd83669f89)
+        ;
+
+        
+    
+    
+            var polygon_abac2972679d88429efe394d6125dfb6 = L.polygon(
+                [[-23.5706, -46.7098], [-23.5631, -46.6869], [-23.5668, -46.6648], [-23.5797, -46.642], [-23.5828, -46.649], [-23.5789, -46.6855]],
+                {"bubblingMouseEvents": true, "color": "#e67e22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e67e22", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_ee8bad934052858c419517d39b67ea77 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_81a7067970038f20ca80eb9cbf241642 = $(`<div id="html_81a7067970038f20ca80eb9cbf241642" style="width: 100.0%; height: 100.0%;"><b>HOTSPOT CONFIRMADO</b><br>Mancha Criminal 3</div>`)[0];
+                popup_ee8bad934052858c419517d39b67ea77.setContent(html_81a7067970038f20ca80eb9cbf241642);
+            
+        
+
+        polygon_abac2972679d88429efe394d6125dfb6.bindPopup(popup_ee8bad934052858c419517d39b67ea77)
+        ;
+
+        
+    
+    
+            var circle_marker_fb25ab91ec611134ac0d40c8dc4809ea = L.circleMarker(
+                [-23.5467, -46.5413],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e74c3c", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_bf380d82c73be7c02281ba011600df1e = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_0aa411f68202f485bca1958cfc9079d3 = $(`<div id="html_0aa411f68202f485bca1958cfc9079d3" style="width: 100.0%; height: 100.0%;">         <div style='width:300px; font-family: sans-serif; font-size: 13px;'>             <h4 style='margin:0; color:#2c3e50;'>Filial 204 - SPA15-ConsCarrao-SP</h4>             <span style='color: gray; font-size: 11px;'>Zona: Leste</span><hr style='margin: 5px 0;'>             <b>Assaltos Registrados:</b> 9<br>             <b>Prejuízo Total:</b> <span style='color:red'>R$ 70,186.92</span><br>             <b>Probabilidade Novo Ataque:</b> 100.0%<br><hr style='margin: 5px 0;'>             <b style='color:#2c3e50;'> ANÁLISE DE ROI:</b><br>             Custo Base Segurança: R$ 50,000.00<br>             Risco Financeiro: R$ 7,797.58<br><br>             <b style='color:#f39c12'> MONITORAR (Custo maior que o Risco Projetado)</b>         </div>         </div>`)[0];
+                popup_bf380d82c73be7c02281ba011600df1e.setContent(html_0aa411f68202f485bca1958cfc9079d3);
+            
+        
+
+        circle_marker_fb25ab91ec611134ac0d40c8dc4809ea.bindPopup(popup_bf380d82c73be7c02281ba011600df1e)
+        ;
+
+        
+    
+    
+            circle_marker_fb25ab91ec611134ac0d40c8dc4809ea.bindTooltip(
+                `<div>
+                     Filial 204 - Ver ROI
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a68e3f9f287583ef3ea834793b84a3b6 = L.circleMarker(
+                [-23.5214, -46.7046],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9b59b6", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_a5328386956873d0a16259170d737c1d = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_f1ebe94608e2ce23904eea4699003d06 = $(`<div id="html_f1ebe94608e2ce23904eea4699003d06" style="width: 100.0%; height: 100.0%;">         <div style='width:300px; font-family: sans-serif; font-size: 13px;'>             <h4 style='margin:0; color:#2c3e50;'>Filial 209 - SPA02-Lapa-SP</h4>             <span style='color: gray; font-size: 11px;'>Zona: Leste</span><hr style='margin: 5px 0;'>             <b>Assaltos Registrados:</b> 1<br>             <b>Prejuízo Total:</b> <span style='color:red'>R$ 7.87</span><br>             <b>Probabilidade Novo Ataque:</b> 63.2%<br><hr style='margin: 5px 0;'>             <b style='color:#2c3e50;'> ANÁLISE DE ROI:</b><br>             Custo Base Segurança: R$ 50,000.00<br>             Risco Financeiro: R$ 4.97<br><br>             <b style='color:#f39c12'> MONITORAR (Custo maior que o Risco Projetado)</b>         </div>         </div>`)[0];
+                popup_a5328386956873d0a16259170d737c1d.setContent(html_f1ebe94608e2ce23904eea4699003d06);
+            
+        
+
+        circle_marker_a68e3f9f287583ef3ea834793b84a3b6.bindPopup(popup_a5328386956873d0a16259170d737c1d)
+        ;
+
+        
+    
+    
+            circle_marker_a68e3f9f287583ef3ea834793b84a3b6.bindTooltip(
+                `<div>
+                     Filial 209 - Ver ROI
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a9ad103b224f4c2a3dd47df1187f82da = L.circleMarker(
+                [-23.5706, -46.7098],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e67e22", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_ec4af9d8083c04871e4f9cec0874414d = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_c684d0392caf4236fc0bca3e5899e51a = $(`<div id="html_c684d0392caf4236fc0bca3e5899e51a" style="width: 100.0%; height: 100.0%;">         <div style='width:300px; font-family: sans-serif; font-size: 13px;'>             <h4 style='margin:0; color:#2c3e50;'>Filial 210 - SPA35-VitalBrasil-SP</h4>             <span style='color: gray; font-size: 11px;'>Zona: Sul</span><hr style='margin: 5px 0;'>             <b>Assaltos Registrados:</b> 1<br>             <b>Prejuízo Total:</b> <span style='color:red'>R$ 9,423.51</span><br>             <b>Probabilidade Novo Ataque:</b> 63.2%<br><hr style='margin: 5px 0;'>             <b style='color:#2c3e50;'> ANÁLISE DE ROI:</b><br>             Custo Base Segurança: R$ 50,000.00<br>             Risco Financeiro: R$ 5,956.79<br><br>             <b style='color:#f39c12'> MONITORAR (Custo maior que o Risco Projetado)</b>         </div>         </div>`)[0];
+                popup_ec4af9d8083c04871e4f9cec0874414d.setContent(html_c684d0392caf4236fc0bca3e5899e51a);
+            
+        
+
+        circle_marker_a9ad103b224f4c2a3dd47df1187f82da.bindPopup(popup_ec4af9d8083c04871e4f9cec0874414d)
+        ;
+
+        
+    
+    
+            circle_marker_a9ad103b224f4c2a3dd47df1187f82da.bindTooltip(
+                `<div>
+                     Filial 210 - Ver ROI
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0f27b459ca8198aca49511d2d2e7d7f9 = L.circleMarker(
+                [-23.614, -46.5036],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_d775370d7c6f2d9e0338b1be1d104a89 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_2d52ca3a0332588260d903480ac5b9f0 = $(`<div id="html_2d52ca3a0332588260d903480ac5b9f0" style="width: 100.0%; height: 100.0%;">         <div style='width:300px; font-family: sans-serif; font-size: 13px;'>             <h4 style='margin:0; color:#2c3e50;'>Filial 211 - SPA38-Sapopemba-SP</h4>             <span style='color: gray; font-size: 11px;'>Zona: Leste</span><hr style='margin: 5px 0;'>             <b>Assaltos Registrados:</b> 5<br>             <b>Prejuízo Total:</b> <span style='color:red'>R$ 66,909.24</span><br>             <b>Probabilidade Novo Ataque:</b> 99.3%<br><hr style='margin: 5px 0;'>             <b style='color:#2c3e50;'> ANÁLISE DE ROI:</b><br>             Custo Base Segurança: R$ 50,000.00<br>             Risco Financeiro: R$ 13,291.68<br><br>             <b style='color:#f39c12'> MONITORAR (Custo maior que o Risco Projetado)</b>         </div>         </div>`)[0];
+                popup_d775370d7c6f2d9e0338b1be1d104a89.setContent(html_2d52ca3a0332588260d903480ac5b9f0);
+            
+        
+
+        circle_marker_0f27b459ca8198aca49511d2d2e7d7f9.bindPopup(popup_d775370d7c6f2d9e0338b1be1d104a89)
+        ;
+
+        
+    
+    
+            circle_marker_0f27b459ca8198aca49511d2d2e7d7f9.bindTooltip(
+                `<div>
+                     Filial 211 - Ver ROI
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4cf78046f68fa07db933edaef528dae3 = L.circleMarker(
+                [-23.5343, -46.6657],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9b59b6", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_7aa1c8611c08ce5776b67ae6206cfe94 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_1e2900eeb2034d369ffb3ec3e2754aa9 = $(`<div id="html_1e2900eeb2034d369ffb3ec3e2754aa9" style="width: 100.0%; height: 100.0%;">         <div style='width:300px; font-family: sans-serif; font-size: 13px;'>             <h4 style='margin:0; color:#2c3e50;'>Filial 214 - SPA05-CardosoAlme-SP</h4>             <span style='color: gray; font-size: 11px;'>Zona: Oeste</span><hr style='margin: 5px 0;'>             <b>Assaltos Registrados:</b> 2<br>             <b>Prejuízo Total:</b> <span style='color:red'>R$ 5,189.87</span><br>             <b>Probabilidade Novo Ataque:</b> 86.5%<br><hr style='margin: 5px 0;'>             <b style='color:#2c3e50;'> ANÁLISE DE ROI:</b><br>             Custo Base Segurança: R$ 50,000.00<br>             Risco Financeiro: R$ 2,243.75<br><br>             <b style='color:#f39c12'> MONITORAR (Custo maior que o Risco Projetado)</b>         </div>         </div>`)[0];
+                popup_7aa1c8611c08ce5776b67ae6206cfe94.setContent(html_1e2900eeb2034d369ffb3ec3e2754aa9);
+            
+        
+
+        circle_marker_4cf78046f68fa07db933edaef528dae3.bindPopup(popup_7aa1c8611c08ce5776b67ae6206cfe94)
+        ;
+
+        
+    
+    
+            circle_marker_4cf78046f68fa07db933edaef528dae3.bindTooltip(
+                `<div>
+                     Filial 214 - Ver ROI
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b40fd76a98028cf13563739958538c50 = L.circleMarker(
+                [-23.5246, -46.5477],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e74c3c", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_f0f3ffd751e22e4e6bbda4a845acb273 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_6b5834d0920899cb59d86c72aaaef8eb = $(`<div id="html_6b5834d0920899cb59d86c72aaaef8eb" style="width: 100.0%; height: 100.0%;">         <div style='width:300px; font-family: sans-serif; font-size: 13px;'>             <h4 style='margin:0; color:#2c3e50;'>Filial 217 - SPA07-JoaoRibeiro-SP</h4>             <span style='color: gray; font-size: 11px;'>Zona: Sul</span><hr style='margin: 5px 0;'>             <b>Assaltos Registrados:</b> 2<br>             <b>Prejuízo Total:</b> <span style='color:red'>R$ 9,825.30</span><br>             <b>Probabilidade Novo Ataque:</b> 86.5%<br><hr style='margin: 5px 0;'>             <b style='color:#2c3e50;'> ANÁLISE DE ROI:</b><br>             Custo Base Segurança: R$ 50,000.00<br>             Risco Financeiro: R$ 4,247.80<br><br>             <b style='color:#f39c12'> MONITORAR (Custo maior que o Risco Projetado)</b>         </div>         </div>`)[0];
+                popup_f0f3ffd751e22e4e6bbda4a845acb273.setContent(html_6b5834d0920899cb59d86c72aaaef8eb);
+            
+        
+
+        circle_marker_b40fd76a98028cf13563739958538c50.bindPopup(popup_f0f3ffd751e22e4e6bbda4a845acb273)
+        ;
+
+        
+    
+    
+            circle_marker_b40fd76a98028cf13563739958538c50.bindTooltip(
+                `<div>
+                     Filial 217 - Ver ROI
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2f7a6e1eea48f8e52805e3cb6182121f = L.circleMarker(
+                [-23.6202, -46.6739],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_88ce1235299da3c1791b42657e7bf7dd = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_11da003c789cd4546eed1b842838f399 = $(`<div id="html_11da003c789cd4546eed1b842838f399" style="width: 100.0%; height: 100.0%;">         <div style='width:300px; font-family: sans-serif; font-size: 13px;'>             <h4 style='margin:0; color:#2c3e50;'>Filial 218 - SPA08-VieiraMorae-SP</h4>             <span style='color: gray; font-size: 11px;'>Zona: Sul</span><hr style='margin: 5px 0;'>             <b>Assaltos Registrados:</b> 1<br>             <b>Prejuízo Total:</b> <span style='color:red'>R$ 17,726.55</span><br>             <b>Probabilidade Novo Ataque:</b> 63.2%<br><hr style='margin: 5px 0;'>             <b style='color:#2c3e50;'> ANÁLISE DE ROI:</b><br>             Custo Base Segurança: R$ 50,000.00<br>             Risco Financeiro: R$ 11,205.32<br><br>             <b style='color:#f39c12'> MONITORAR (Custo maior que o Risco Projetado)</b>         </div>         </div>`)[0];
+                popup_88ce1235299da3c1791b42657e7bf7dd.setContent(html_11da003c789cd4546eed1b842838f399);
+            
+        
+
+        circle_marker_2f7a6e1eea48f8e52805e3cb6182121f.bindPopup(popup_88ce1235299da3c1791b42657e7bf7dd)
+        ;
+
+        
+    
+    
+            circle_marker_2f7a6e1eea48f8e52805e3cb6182121f.bindTooltip(
+                `<div>
+                     Filial 218 - Ver ROI
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b3bd37b6cbd04411767541eaf35d4402 = L.circleMarker(
+                [-23.5668, -46.6648],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e67e22", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_4e763fb795437dfd0da47817bca75b62 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_09aecb32be204375019ae5bc363ae012 = $(`<div id="html_09aecb32be204375019ae5bc363ae012" style="width: 100.0%; height: 100.0%;">         <div style='width:300px; font-family: sans-serif; font-size: 13px;'>             <h4 style='margin:0; color:#2c3e50;'>Filial 275 - SPA12-OscarFreire-SP</h4>             <span style='color: gray; font-size: 11px;'>Zona: Sul</span><hr style='margin: 5px 0;'>             <b>Assaltos Registrados:</b> 2<br>             <b>Prejuízo Total:</b> <span style='color:red'>R$ 9,806.75</span><br>             <b>Probabilidade Novo Ataque:</b> 86.5%<br><hr style='margin: 5px 0;'>             <b style='color:#2c3e50;'> ANÁLISE DE ROI:</b><br>             Custo Base Segurança: R$ 50,000.00<br>             Risco Financeiro: R$ 4,239.78<br><br>             <b style='color:#f39c12'> MONITORAR (Custo maior que o Risco Projetado)</b>         </div>         </div>`)[0];
+                popup_4e763fb795437dfd0da47817bca75b62.setContent(html_09aecb32be204375019ae5bc363ae012);
+            
+        
+
+        circle_marker_b3bd37b6cbd04411767541eaf35d4402.bindPopup(popup_4e763fb795437dfd0da47817bca75b62)
+        ;
+
+        
+    
+    
+            circle_marker_b3bd37b6cbd04411767541eaf35d4402.bindTooltip(
+                `<div>
+                     Filial 275 - Ver ROI
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d459b1ed0f02fb8ff8c6102f77bfb585 = L.circleMarker(
+                [-23.5491, -46.568],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e74c3c", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_bbb34459cf65276ee5d9d97dff276c32 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_42c72dd8a7dc117a5b3c67c68698464b = $(`<div id="html_42c72dd8a7dc117a5b3c67c68698464b" style="width: 100.0%; height: 100.0%;">         <div style='width:300px; font-family: sans-serif; font-size: 13px;'>             <h4 style='margin:0; color:#2c3e50;'>Filial 277 - SPA13-BomParto-SP</h4>             <span style='color: gray; font-size: 11px;'>Zona: Centro</span><hr style='margin: 5px 0;'>             <b>Assaltos Registrados:</b> 1<br>             <b>Prejuízo Total:</b> <span style='color:red'>R$ 34,878.36</span><br>             <b>Probabilidade Novo Ataque:</b> 63.2%<br><hr style='margin: 5px 0;'>             <b style='color:#2c3e50;'> ANÁLISE DE ROI:</b><br>             Custo Base Segurança: R$ 50,000.00<br>             Risco Financeiro: R$ 22,047.33<br><br>             <b style='color:#f39c12'> MONITORAR (Custo maior que o Risco Projetado)</b>         </div>         </div>`)[0];
+                popup_bbb34459cf65276ee5d9d97dff276c32.setContent(html_42c72dd8a7dc117a5b3c67c68698464b);
+            
+        
+
+        circle_marker_d459b1ed0f02fb8ff8c6102f77bfb585.bindPopup(popup_bbb34459cf65276ee5d9d97dff276c32)
+        ;
+
+        
+    
+    
+            circle_marker_d459b1ed0f02fb8ff8c6102f77bfb585.bindTooltip(
+                `<div>
+                     Filial 277 - Ver ROI
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2a04c767e70e2f7c721f2f477539db78 = L.circleMarker(
+                [-23.5366, -46.4546],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_c1341d2a3d7b52a24b05d6d15f54e6cb = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_a9141c151ab7666ed0b9f1f46c1fbc72 = $(`<div id="html_a9141c151ab7666ed0b9f1f46c1fbc72" style="width: 100.0%; height: 100.0%;">         <div style='width:300px; font-family: sans-serif; font-size: 13px;'>             <h4 style='margin:0; color:#2c3e50;'>Filial 418 - SPA17-Itaquera-SP</h4>             <span style='color: gray; font-size: 11px;'>Zona: Norte</span><hr style='margin: 5px 0;'>             <b>Assaltos Registrados:</b> 4<br>             <b>Prejuízo Total:</b> <span style='color:red'>R$ 10,573.64</span><br>             <b>Probabilidade Novo Ataque:</b> 98.2%<br><hr style='margin: 5px 0;'>             <b style='color:#2c3e50;'> ANÁLISE DE ROI:</b><br>             Custo Base Segurança: R$ 50,000.00<br>             Risco Financeiro: R$ 2,594.99<br><br>             <b style='color:#f39c12'> MONITORAR (Custo maior que o Risco Projetado)</b>         </div>         </div>`)[0];
+                popup_c1341d2a3d7b52a24b05d6d15f54e6cb.setContent(html_a9141c151ab7666ed0b9f1f46c1fbc72);
+            
+        
+
+        circle_marker_2a04c767e70e2f7c721f2f477539db78.bindPopup(popup_c1341d2a3d7b52a24b05d6d15f54e6cb)
+        ;
+
+        
+    
+    
+            circle_marker_2a04c767e70e2f7c721f2f477539db78.bindTooltip(
+                `<div>
+                     Filial 418 - Ver ROI
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_34048e5ae24339b6ed389ef9f8092248 = L.circleMarker(
+                [-23.53955, -46.45515],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_0ea6accbe0018e0a543ad026a56666d0 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_089d029fb5e82030e4f111fa534daeb4 = $(`<div id="html_089d029fb5e82030e4f111fa534daeb4" style="width: 100.0%; height: 100.0%;">         <div style='width:300px; font-family: sans-serif; font-size: 13px;'>             <h4 style='margin:0; color:#2c3e50;'>Filial 474 - SPA80-MalTito-SP</h4>             <span style='color: gray; font-size: 11px;'>Zona: Oeste</span><hr style='margin: 5px 0;'>             <b>Assaltos Registrados:</b> 4<br>             <b>Prejuízo Total:</b> <span style='color:red'>R$ 17,991.61</span><br>             <b>Probabilidade Novo Ataque:</b> 98.2%<br><hr style='margin: 5px 0;'>             <b style='color:#2c3e50;'> ANÁLISE DE ROI:</b><br>             Custo Base Segurança: R$ 50,000.00<br>             Risco Financeiro: R$ 4,415.52<br><br>             <b style='color:#f39c12'> MONITORAR (Custo maior que o Risco Projetado)</b>         </div>         </div>`)[0];
+                popup_0ea6accbe0018e0a543ad026a56666d0.setContent(html_089d029fb5e82030e4f111fa534daeb4);
+            
+        
+
+        circle_marker_34048e5ae24339b6ed389ef9f8092248.bindPopup(popup_0ea6accbe0018e0a543ad026a56666d0)
+        ;
+
+        
+    
+    
+            circle_marker_34048e5ae24339b6ed389ef9f8092248.bindTooltip(
+                `<div>
+                     Filial 474 - Ver ROI
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_554d5c7c8568f4f7b0f21b3353e08d2d = L.circleMarker(
+                [-23.5679, -46.693],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e67e22", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_83bfc8c5926021ed4b5f81981890702c = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_f0db9ff817cb3b5e3649255b43bffb3a = $(`<div id="html_f0db9ff817cb3b5e3649255b43bffb3a" style="width: 100.0%; height: 100.0%;">         <div style='width:300px; font-family: sans-serif; font-size: 13px;'>             <h4 style='margin:0; color:#2c3e50;'>Filial 475 - SPA19-FariaLima-SP</h4>             <span style='color: gray; font-size: 11px;'>Zona: Sul</span><hr style='margin: 5px 0;'>             <b>Assaltos Registrados:</b> 1<br>             <b>Prejuízo Total:</b> <span style='color:red'>R$ 22,810.00</span><br>             <b>Probabilidade Novo Ataque:</b> 63.2%<br><hr style='margin: 5px 0;'>             <b style='color:#2c3e50;'> ANÁLISE DE ROI:</b><br>             Custo Base Segurança: R$ 50,000.00<br>             Risco Financeiro: R$ 14,418.67<br><br>             <b style='color:#f39c12'> MONITORAR (Custo maior que o Risco Projetado)</b>         </div>         </div>`)[0];
+                popup_83bfc8c5926021ed4b5f81981890702c.setContent(html_f0db9ff817cb3b5e3649255b43bffb3a);
+            
+        
+
+        circle_marker_554d5c7c8568f4f7b0f21b3353e08d2d.bindPopup(popup_83bfc8c5926021ed4b5f81981890702c)
+        ;
+
+        
+    
+    
+            circle_marker_554d5c7c8568f4f7b0f21b3353e08d2d.bindTooltip(
+                `<div>
+                     Filial 475 - Ver ROI
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fa33c7949c5bfd33ac21a9241759fd70 = L.circleMarker(
+                [-23.5953, -46.601],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_507b9e9d71eb7b16a49667c0b2aa6a17 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_c7c6e75565490b2341331f1f2afbbb88 = $(`<div id="html_c7c6e75565490b2341331f1f2afbbb88" style="width: 100.0%; height: 100.0%;">         <div style='width:300px; font-family: sans-serif; font-size: 13px;'>             <h4 style='margin:0; color:#2c3e50;'>Filial 543 - SPA21-SilvaBueno-SP</h4>             <span style='color: gray; font-size: 11px;'>Zona: Sul</span><hr style='margin: 5px 0;'>             <b>Assaltos Registrados:</b> 1<br>             <b>Prejuízo Total:</b> <span style='color:red'>R$ 4,116.48</span><br>             <b>Probabilidade Novo Ataque:</b> 63.2%<br><hr style='margin: 5px 0;'>             <b style='color:#2c3e50;'> ANÁLISE DE ROI:</b><br>             Custo Base Segurança: R$ 50,000.00<br>             Risco Financeiro: R$ 2,602.11<br><br>             <b style='color:#f39c12'> MONITORAR (Custo maior que o Risco Projetado)</b>         </div>         </div>`)[0];
+                popup_507b9e9d71eb7b16a49667c0b2aa6a17.setContent(html_c7c6e75565490b2341331f1f2afbbb88);
+            
+        
+
+        circle_marker_fa33c7949c5bfd33ac21a9241759fd70.bindPopup(popup_507b9e9d71eb7b16a49667c0b2aa6a17)
+        ;
+
+        
+    
+    
+            circle_marker_fa33c7949c5bfd33ac21a9241759fd70.bindTooltip(
+                `<div>
+                     Filial 543 - Ver ROI
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7db88cb4613222f41c46936af52d38db = L.circleMarker(
+                [-23.5406, -46.5915],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e74c3c", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_8d51a37a63af7d4e38526c599377d77e = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_61f7dd1b23322638228e648a536d8de4 = $(`<div id="html_61f7dd1b23322638228e648a536d8de4" style="width: 100.0%; height: 100.0%;">         <div style='width:300px; font-family: sans-serif; font-size: 13px;'>             <h4 style='margin:0; color:#2c3e50;'>Filial 634 - SPA22-Belenzinho-SP#</h4>             <span style='color: gray; font-size: 11px;'>Zona: Norte</span><hr style='margin: 5px 0;'>             <b>Assaltos Registrados:</b> 1<br>             <b>Prejuízo Total:</b> <span style='color:red'>R$ 16,035.96</span><br>             <b>Probabilidade Novo Ataque:</b> 63.2%<br><hr style='margin: 5px 0;'>             <b style='color:#2c3e50;'> ANÁLISE DE ROI:</b><br>             Custo Base Segurança: R$ 50,000.00<br>             Risco Financeiro: R$ 10,136.66<br><br>             <b style='color:#f39c12'> MONITORAR (Custo maior que o Risco Projetado)</b>         </div>         </div>`)[0];
+                popup_8d51a37a63af7d4e38526c599377d77e.setContent(html_61f7dd1b23322638228e648a536d8de4);
+            
+        
+
+        circle_marker_7db88cb4613222f41c46936af52d38db.bindPopup(popup_8d51a37a63af7d4e38526c599377d77e)
+        ;
+
+        
+    
+    
+            circle_marker_7db88cb4613222f41c46936af52d38db.bindTooltip(
+                `<div>
+                     Filial 634 - Ver ROI
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1c4d873a318ddd12936db9781542c0f2 = L.circleMarker(
+                [-23.5248, -46.6909],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9b59b6", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_2645e32c8c6eb0f891875510181d8e1a = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_4db3c857caa998e07af06ca77ddf6ac5 = $(`<div id="html_4db3c857caa998e07af06ca77ddf6ac5" style="width: 100.0%; height: 100.0%;">         <div style='width:300px; font-family: sans-serif; font-size: 13px;'>             <h4 style='margin:0; color:#2c3e50;'>Filial 685 - SPA23-AguaBranca-SP</h4>             <span style='color: gray; font-size: 11px;'>Zona: Oeste</span><hr style='margin: 5px 0;'>             <b>Assaltos Registrados:</b> 1<br>             <b>Prejuízo Total:</b> <span style='color:red'>R$ 10,480.74</span><br>             <b>Probabilidade Novo Ataque:</b> 63.2%<br><hr style='margin: 5px 0;'>             <b style='color:#2c3e50;'> ANÁLISE DE ROI:</b><br>             Custo Base Segurança: R$ 50,000.00<br>             Risco Financeiro: R$ 6,625.09<br><br>             <b style='color:#f39c12'> MONITORAR (Custo maior que o Risco Projetado)</b>         </div>         </div>`)[0];
+                popup_2645e32c8c6eb0f891875510181d8e1a.setContent(html_4db3c857caa998e07af06ca77ddf6ac5);
+            
+        
+
+        circle_marker_1c4d873a318ddd12936db9781542c0f2.bindPopup(popup_2645e32c8c6eb0f891875510181d8e1a)
+        ;
+
+        
+    
+    
+            circle_marker_1c4d873a318ddd12936db9781542c0f2.bindTooltip(
+                `<div>
+                     Filial 685 - Ver ROI
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_59f9ec4753134b83097600003caf03a6 = L.circleMarker(
+                [-23.5969, -46.6099],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_160d3b8ac080a8eef71bfe807f2bf54a = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_4be26c7e3a297578ac04072260384b6e = $(`<div id="html_4be26c7e3a297578ac04072260384b6e" style="width: 100.0%; height: 100.0%;">         <div style='width:300px; font-family: sans-serif; font-size: 13px;'>             <h4 style='margin:0; color:#2c3e50;'>Filial 896 - SPA25-Ipiranga-SP</h4>             <span style='color: gray; font-size: 11px;'>Zona: Oeste</span><hr style='margin: 5px 0;'>             <b>Assaltos Registrados:</b> 2<br>             <b>Prejuízo Total:</b> <span style='color:red'>R$ 39,014.39</span><br>             <b>Probabilidade Novo Ataque:</b> 86.5%<br><hr style='margin: 5px 0;'>             <b style='color:#2c3e50;'> ANÁLISE DE ROI:</b><br>             Custo Base Segurança: R$ 50,000.00<br>             Risco Financeiro: R$ 16,867.18<br><br>             <b style='color:#f39c12'> MONITORAR (Custo maior que o Risco Projetado)</b>         </div>         </div>`)[0];
+                popup_160d3b8ac080a8eef71bfe807f2bf54a.setContent(html_4be26c7e3a297578ac04072260384b6e);
+            
+        
+
+        circle_marker_59f9ec4753134b83097600003caf03a6.bindPopup(popup_160d3b8ac080a8eef71bfe807f2bf54a)
+        ;
+
+        
+    
+    
+            circle_marker_59f9ec4753134b83097600003caf03a6.bindTooltip(
+                `<div>
+                     Filial 896 - Ver ROI
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2bb70fd400da61597518de6e6623fca4 = L.circleMarker(
+                [-23.6318, -46.7049],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_4460432eddea5a253145ca6fef1d063d = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_36caf0723948335f7a24f15fd35e68b8 = $(`<div id="html_36caf0723948335f7a24f15fd35e68b8" style="width: 100.0%; height: 100.0%;">         <div style='width:300px; font-family: sans-serif; font-size: 13px;'>             <h4 style='margin:0; color:#2c3e50;'>Filial 982 - SPA28-AlexDumas-SP</h4>             <span style='color: gray; font-size: 11px;'>Zona: Sul</span><hr style='margin: 5px 0;'>             <b>Assaltos Registrados:</b> 4<br>             <b>Prejuízo Total:</b> <span style='color:red'>R$ 63,399.30</span><br>             <b>Probabilidade Novo Ataque:</b> 98.2%<br><hr style='margin: 5px 0;'>             <b style='color:#2c3e50;'> ANÁLISE DE ROI:</b><br>             Custo Base Segurança: R$ 50,000.00<br>             Risco Financeiro: R$ 15,559.53<br><br>             <b style='color:#f39c12'> MONITORAR (Custo maior que o Risco Projetado)</b>         </div>         </div>`)[0];
+                popup_4460432eddea5a253145ca6fef1d063d.setContent(html_36caf0723948335f7a24f15fd35e68b8);
+            
+        
+
+        circle_marker_2bb70fd400da61597518de6e6623fca4.bindPopup(popup_4460432eddea5a253145ca6fef1d063d)
+        ;
+
+        
+    
+    
+            circle_marker_2bb70fd400da61597518de6e6623fca4.bindTooltip(
+                `<div>
+                     Filial 982 - Ver ROI
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4419b7ce2a8b40a138196993a138b52c = L.circleMarker(
+                [-23.551, -46.7485],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_6b71b70616958809de4429059090b6df = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_6539300851394554a438b0820881acaa = $(`<div id="html_6539300851394554a438b0820881acaa" style="width: 100.0%; height: 100.0%;">         <div style='width:300px; font-family: sans-serif; font-size: 13px;'>             <h4 style='margin:0; color:#2c3e50;'>Filial 1062 - SPA31-PresAltino-SP</h4>             <span style='color: gray; font-size: 11px;'>Zona: Oeste</span><hr style='margin: 5px 0;'>             <b>Assaltos Registrados:</b> 3<br>             <b>Prejuízo Total:</b> <span style='color:red'>R$ 53,971.93</span><br>             <b>Probabilidade Novo Ataque:</b> 95.0%<br><hr style='margin: 5px 0;'>             <b style='color:#2c3e50;'> ANÁLISE DE ROI:</b><br>             Custo Base Segurança: R$ 50,000.00<br>             Risco Financeiro: R$ 17,094.94<br><br>             <b style='color:#f39c12'> MONITORAR (Custo maior que o Risco Projetado)</b>         </div>         </div>`)[0];
+                popup_6b71b70616958809de4429059090b6df.setContent(html_6539300851394554a438b0820881acaa);
+            
+        
+
+        circle_marker_4419b7ce2a8b40a138196993a138b52c.bindPopup(popup_6b71b70616958809de4429059090b6df)
+        ;
+
+        
+    
+    
+            circle_marker_4419b7ce2a8b40a138196993a138b52c.bindTooltip(
+                `<div>
+                     Filial 1062 - Ver ROI
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4d9c47a1397142c2125a12562d50d5de = L.circleMarker(
+                [-23.48, -46.6074],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_b1c90b1888cd08685f179b4a46d286ba = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_8b6441857a412f2ef367e0eba9d79c64 = $(`<div id="html_8b6441857a412f2ef367e0eba9d79c64" style="width: 100.0%; height: 100.0%;">         <div style='width:300px; font-family: sans-serif; font-size: 13px;'>             <h4 style='margin:0; color:#2c3e50;'>Filial 1125 - SPA33-Tucuruvi-SP</h4>             <span style='color: gray; font-size: 11px;'>Zona: Norte</span><hr style='margin: 5px 0;'>             <b>Assaltos Registrados:</b> 1<br>             <b>Prejuízo Total:</b> <span style='color:red'>R$ 18,035.35</span><br>             <b>Probabilidade Novo Ataque:</b> 63.2%<br><hr style='margin: 5px 0;'>             <b style='color:#2c3e50;'> ANÁLISE DE ROI:</b><br>             Custo Base Segurança: R$ 50,000.00<br>             Risco Financeiro: R$ 11,400.52<br><br>             <b style='color:#f39c12'> MONITORAR (Custo maior que o Risco Projetado)</b>         </div>         </div>`)[0];
+                popup_b1c90b1888cd08685f179b4a46d286ba.setContent(html_8b6441857a412f2ef367e0eba9d79c64);
+            
+        
+
+        circle_marker_4d9c47a1397142c2125a12562d50d5de.bindPopup(popup_b1c90b1888cd08685f179b4a46d286ba)
+        ;
+
+        
+    
+    
+            circle_marker_4d9c47a1397142c2125a12562d50d5de.bindTooltip(
+                `<div>
+                     Filial 1125 - Ver ROI
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_63639a25d9802096107c5e20b9d23c5b = L.circleMarker(
+                [-23.6583, -46.6983],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_6ba994a6a8b4e60c45d13fb6407bceee = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_c3418d626e70ce9cef95138c528add18 = $(`<div id="html_c3418d626e70ce9cef95138c528add18" style="width: 100.0%; height: 100.0%;">         <div style='width:300px; font-family: sans-serif; font-size: 13px;'>             <h4 style='margin:0; color:#2c3e50;'>Filial 1182 - SPA37-WashingtoL-SP</h4>             <span style='color: gray; font-size: 11px;'>Zona: Sul</span><hr style='margin: 5px 0;'>             <b>Assaltos Registrados:</b> 5<br>             <b>Prejuízo Total:</b> <span style='color:red'>R$ 64,640.83</span><br>             <b>Probabilidade Novo Ataque:</b> 99.3%<br><hr style='margin: 5px 0;'>             <b style='color:#2c3e50;'> ANÁLISE DE ROI:</b><br>             Custo Base Segurança: R$ 50,000.00<br>             Risco Financeiro: R$ 12,841.06<br><br>             <b style='color:#f39c12'> MONITORAR (Custo maior que o Risco Projetado)</b>         </div>         </div>`)[0];
+                popup_6ba994a6a8b4e60c45d13fb6407bceee.setContent(html_c3418d626e70ce9cef95138c528add18);
+            
+        
+
+        circle_marker_63639a25d9802096107c5e20b9d23c5b.bindPopup(popup_6ba994a6a8b4e60c45d13fb6407bceee)
+        ;
+
+        
+    
+    
+            circle_marker_63639a25d9802096107c5e20b9d23c5b.bindTooltip(
+                `<div>
+                     Filial 1182 - Ver ROI
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_55d341eeecf80d21391419659bee58a7 = L.circleMarker(
+                [-23.5549, -46.6048],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e74c3c", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_4dae4f3f920df4383c5e13ca512b0a87 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_ad5e5d34d3b933526e19c9f3fb6e699e = $(`<div id="html_ad5e5d34d3b933526e19c9f3fb6e699e" style="width: 100.0%; height: 100.0%;">         <div style='width:300px; font-family: sans-serif; font-size: 13px;'>             <h4 style='margin:0; color:#2c3e50;'>Filial 1199 - SPA36-RdaMooca-SP</h4>             <span style='color: gray; font-size: 11px;'>Zona: Leste</span><hr style='margin: 5px 0;'>             <b>Assaltos Registrados:</b> 1<br>             <b>Prejuízo Total:</b> <span style='color:red'>R$ 9,023.44</span><br>             <b>Probabilidade Novo Ataque:</b> 63.2%<br><hr style='margin: 5px 0;'>             <b style='color:#2c3e50;'> ANÁLISE DE ROI:</b><br>             Custo Base Segurança: R$ 50,000.00<br>             Risco Financeiro: R$ 5,703.90<br><br>             <b style='color:#f39c12'> MONITORAR (Custo maior que o Risco Projetado)</b>         </div>         </div>`)[0];
+                popup_4dae4f3f920df4383c5e13ca512b0a87.setContent(html_ad5e5d34d3b933526e19c9f3fb6e699e);
+            
+        
+
+        circle_marker_55d341eeecf80d21391419659bee58a7.bindPopup(popup_4dae4f3f920df4383c5e13ca512b0a87)
+        ;
+
+        
+    
+    
+            circle_marker_55d341eeecf80d21391419659bee58a7.bindTooltip(
+                `<div>
+                     Filial 1199 - Ver ROI
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0ef65356f4af4a26d16e401ddd22dee8 = L.circleMarker(
+                [-23.5928, -46.546],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_e3654c155b4134aa3b896e8c38b8ea85 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_ee4bc437f32814c2ace4e0b97b3d181b = $(`<div id="html_ee4bc437f32814c2ace4e0b97b3d181b" style="width: 100.0%; height: 100.0%;">         <div style='width:300px; font-family: sans-serif; font-size: 13px;'>             <h4 style='margin:0; color:#2c3e50;'>Filial 7392 - SPA61-DoOrator-SP-EF</h4>             <span style='color: gray; font-size: 11px;'>Zona: Sul</span><hr style='margin: 5px 0;'>             <b>Assaltos Registrados:</b> 6<br>             <b>Prejuízo Total:</b> <span style='color:red'>R$ 47,144.18</span><br>             <b>Probabilidade Novo Ataque:</b> 99.8%<br><hr style='margin: 5px 0;'>             <b style='color:#2c3e50;'> ANÁLISE DE ROI:</b><br>             Custo Base Segurança: R$ 50,000.00<br>             Risco Financeiro: R$ 7,837.89<br><br>             <b style='color:#f39c12'> MONITORAR (Custo maior que o Risco Projetado)</b>         </div>         </div>`)[0];
+                popup_e3654c155b4134aa3b896e8c38b8ea85.setContent(html_ee4bc437f32814c2ace4e0b97b3d181b);
+            
+        
+
+        circle_marker_0ef65356f4af4a26d16e401ddd22dee8.bindPopup(popup_e3654c155b4134aa3b896e8c38b8ea85)
+        ;
+
+        
+    
+    
+            circle_marker_0ef65356f4af4a26d16e401ddd22dee8.bindTooltip(
+                `<div>
+                     Filial 7392 - Ver ROI
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bc6f0f4e318ae37422701881b271fd2e = L.circleMarker(
+                [-23.5797, -46.642],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e67e22", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_72a337a7eecfb183ace0298cce074d33 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_2e0dd01294dab9e2a37d59c34eaab52c = $(`<div id="html_2e0dd01294dab9e2a37d59c34eaab52c" style="width: 100.0%; height: 100.0%;">         <div style='width:300px; font-family: sans-serif; font-size: 13px;'>             <h4 style='margin:0; color:#2c3e50;'>Filial 7393 - SPA58-Cubatao-SP-EF</h4>             <span style='color: gray; font-size: 11px;'>Zona: Sul</span><hr style='margin: 5px 0;'>             <b>Assaltos Registrados:</b> 2<br>             <b>Prejuízo Total:</b> <span style='color:red'>R$ 38,801.95</span><br>             <b>Probabilidade Novo Ataque:</b> 86.5%<br><hr style='margin: 5px 0;'>             <b style='color:#2c3e50;'> ANÁLISE DE ROI:</b><br>             Custo Base Segurança: R$ 50,000.00<br>             Risco Financeiro: R$ 16,775.34<br><br>             <b style='color:#f39c12'> MONITORAR (Custo maior que o Risco Projetado)</b>         </div>         </div>`)[0];
+                popup_72a337a7eecfb183ace0298cce074d33.setContent(html_2e0dd01294dab9e2a37d59c34eaab52c);
+            
+        
+
+        circle_marker_bc6f0f4e318ae37422701881b271fd2e.bindPopup(popup_72a337a7eecfb183ace0298cce074d33)
+        ;
+
+        
+    
+    
+            circle_marker_bc6f0f4e318ae37422701881b271fd2e.bindTooltip(
+                `<div>
+                     Filial 7393 - Ver ROI
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_153085e06733c6f1301f37f406ac8d44 = L.circleMarker(
+                [-23.5631, -46.6869],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e67e22", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_8a60f2ec7df57884f6fb066373798758 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_c061a0818f5e272bbf4d61ef9f469b78 = $(`<div id="html_c061a0818f5e272bbf4d61ef9f469b78" style="width: 100.0%; height: 100.0%;">         <div style='width:300px; font-family: sans-serif; font-size: 13px;'>             <h4 style='margin:0; color:#2c3e50;'>Filial 7414 - SPA65-TeoSampa-SP-EF</h4>             <span style='color: gray; font-size: 11px;'>Zona: Sul</span><hr style='margin: 5px 0;'>             <b>Assaltos Registrados:</b> 1<br>             <b>Prejuízo Total:</b> <span style='color:red'>R$ 799.05</span><br>             <b>Probabilidade Novo Ataque:</b> 63.2%<br><hr style='margin: 5px 0;'>             <b style='color:#2c3e50;'> ANÁLISE DE ROI:</b><br>             Custo Base Segurança: R$ 50,000.00<br>             Risco Financeiro: R$ 505.10<br><br>             <b style='color:#f39c12'> MONITORAR (Custo maior que o Risco Projetado)</b>         </div>         </div>`)[0];
+                popup_8a60f2ec7df57884f6fb066373798758.setContent(html_c061a0818f5e272bbf4d61ef9f469b78);
+            
+        
+
+        circle_marker_153085e06733c6f1301f37f406ac8d44.bindPopup(popup_8a60f2ec7df57884f6fb066373798758)
+        ;
+
+        
+    
+    
+            circle_marker_153085e06733c6f1301f37f406ac8d44.bindTooltip(
+                `<div>
+                     Filial 7414 - Ver ROI
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b904858cd256404d16c71587f3568ba6 = L.circleMarker(
+                [-23.5478, -46.5553],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e74c3c", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_6b08a4f4544d06d603251dcbc1e221b0 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_d7cfe38e0b0f87c731d9d89c29b5ef28 = $(`<div id="html_d7cfe38e0b0f87c731d9d89c29b5ef28" style="width: 100.0%; height: 100.0%;">         <div style='width:300px; font-family: sans-serif; font-size: 13px;'>             <h4 style='margin:0; color:#2c3e50;'>Filial 7422 - SPA67-AntDBarr-SP-EF</h4>             <span style='color: gray; font-size: 11px;'>Zona: Leste</span><hr style='margin: 5px 0;'>             <b>Assaltos Registrados:</b> 3<br>             <b>Prejuízo Total:</b> <span style='color:red'>R$ 6,360.76</span><br>             <b>Probabilidade Novo Ataque:</b> 95.0%<br><hr style='margin: 5px 0;'>             <b style='color:#2c3e50;'> ANÁLISE DE ROI:</b><br>             Custo Base Segurança: R$ 50,000.00<br>             Risco Financeiro: R$ 2,014.69<br><br>             <b style='color:#f39c12'> MONITORAR (Custo maior que o Risco Projetado)</b>         </div>         </div>`)[0];
+                popup_6b08a4f4544d06d603251dcbc1e221b0.setContent(html_d7cfe38e0b0f87c731d9d89c29b5ef28);
+            
+        
+
+        circle_marker_b904858cd256404d16c71587f3568ba6.bindPopup(popup_6b08a4f4544d06d603251dcbc1e221b0)
+        ;
+
+        
+    
+    
+            circle_marker_b904858cd256404d16c71587f3568ba6.bindTooltip(
+                `<div>
+                     Filial 7422 - Ver ROI
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5d390217cb02a8e45cebe859eebc4c7f = L.circleMarker(
+                [-23.5789, -46.6855],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e67e22", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_62839909b36b96f4cafb72fceb54259c = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_250d0edfd0cdc81e10eafe6c6f4b2157 = $(`<div id="html_250d0edfd0cdc81e10eafe6c6f4b2157" style="width: 100.0%; height: 100.0%;">         <div style='width:300px; font-family: sans-serif; font-size: 13px;'>             <h4 style='margin:0; color:#2c3e50;'>Filial 7446 - SPA71-BrFarLim-SP-EF</h4>             <span style='color: gray; font-size: 11px;'>Zona: Sul</span><hr style='margin: 5px 0;'>             <b>Assaltos Registrados:</b> 2<br>             <b>Prejuízo Total:</b> <span style='color:red'>R$ 31,659.92</span><br>             <b>Probabilidade Novo Ataque:</b> 86.5%<br><hr style='margin: 5px 0;'>             <b style='color:#2c3e50;'> ANÁLISE DE ROI:</b><br>             Custo Base Segurança: R$ 50,000.00<br>             Risco Financeiro: R$ 13,687.61<br><br>             <b style='color:#f39c12'> MONITORAR (Custo maior que o Risco Projetado)</b>         </div>         </div>`)[0];
+                popup_62839909b36b96f4cafb72fceb54259c.setContent(html_250d0edfd0cdc81e10eafe6c6f4b2157);
+            
+        
+
+        circle_marker_5d390217cb02a8e45cebe859eebc4c7f.bindPopup(popup_62839909b36b96f4cafb72fceb54259c)
+        ;
+
+        
+    
+    
+            circle_marker_5d390217cb02a8e45cebe859eebc4c7f.bindTooltip(
+                `<div>
+                     Filial 7446 - Ver ROI
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bc38c8e844249d116b31a6e195b278f2 = L.circleMarker(
+                [-23.635, -46.7355],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_70d39d2bcbeca0b27fa291f3ac7bd24b = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_86df0da594f74633560b60a6974a4f11 = $(`<div id="html_86df0da594f74633560b60a6974a4f11" style="width: 100.0%; height: 100.0%;">         <div style='width:300px; font-family: sans-serif; font-size: 13px;'>             <h4 style='margin:0; color:#2c3e50;'>Filial 7457 - SPA75-JoRamUrt-SP-EF</h4>             <span style='color: gray; font-size: 11px;'>Zona: Norte</span><hr style='margin: 5px 0;'>             <b>Assaltos Registrados:</b> 2<br>             <b>Prejuízo Total:</b> <span style='color:red'>R$ 6,553.68</span><br>             <b>Probabilidade Novo Ataque:</b> 86.5%<br><hr style='margin: 5px 0;'>             <b style='color:#2c3e50;'> ANÁLISE DE ROI:</b><br>             Custo Base Segurança: R$ 50,000.00<br>             Risco Financeiro: R$ 2,833.37<br><br>             <b style='color:#f39c12'> MONITORAR (Custo maior que o Risco Projetado)</b>         </div>         </div>`)[0];
+                popup_70d39d2bcbeca0b27fa291f3ac7bd24b.setContent(html_86df0da594f74633560b60a6974a4f11);
+            
+        
+
+        circle_marker_bc38c8e844249d116b31a6e195b278f2.bindPopup(popup_70d39d2bcbeca0b27fa291f3ac7bd24b)
+        ;
+
+        
+    
+    
+            circle_marker_bc38c8e844249d116b31a6e195b278f2.bindTooltip(
+                `<div>
+                     Filial 7457 - Ver ROI
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2f1da48879a2426863a43dd57ecb054a = L.circleMarker(
+                [-23.5213, -46.7119],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9b59b6", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_106bb8755536425b4352f7d5c8087df3 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_ad1f8a21e0ba65373c0169050f0d928b = $(`<div id="html_ad1f8a21e0ba65373c0169050f0d928b" style="width: 100.0%; height: 100.0%;">         <div style='width:300px; font-family: sans-serif; font-size: 13px;'>             <h4 style='margin:0; color:#2c3e50;'>Filial 7459 - SPA73-Mercedes-SP-EF</h4>             <span style='color: gray; font-size: 11px;'>Zona: Sul</span><hr style='margin: 5px 0;'>             <b>Assaltos Registrados:</b> 4<br>             <b>Prejuízo Total:</b> <span style='color:red'>R$ 46,054.83</span><br>             <b>Probabilidade Novo Ataque:</b> 98.2%<br><hr style='margin: 5px 0;'>             <b style='color:#2c3e50;'> ANÁLISE DE ROI:</b><br>             Custo Base Segurança: R$ 50,000.00<br>             Risco Financeiro: R$ 11,302.83<br><br>             <b style='color:#f39c12'> MONITORAR (Custo maior que o Risco Projetado)</b>         </div>         </div>`)[0];
+                popup_106bb8755536425b4352f7d5c8087df3.setContent(html_ad1f8a21e0ba65373c0169050f0d928b);
+            
+        
+
+        circle_marker_2f1da48879a2426863a43dd57ecb054a.bindPopup(popup_106bb8755536425b4352f7d5c8087df3)
+        ;
+
+        
+    
+    
+            circle_marker_2f1da48879a2426863a43dd57ecb054a.bindTooltip(
+                `<div>
+                     Filial 7459 - Ver ROI
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_db9f73f35dd4bb6cc9115b4de8d5886f = L.circleMarker(
+                [-23.5433, -46.5588],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e74c3c", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_3437163a77850098d5b875cefa66e940 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_7b911b5f930bc33d48ec40066ea884ef = $(`<div id="html_7b911b5f930bc33d48ec40066ea884ef" style="width: 100.0%; height: 100.0%;">         <div style='width:300px; font-family: sans-serif; font-size: 13px;'>             <h4 style='margin:0; color:#2c3e50;'>Filial 7468 - SPA72-FcoMaren-SP-EF</h4>             <span style='color: gray; font-size: 11px;'>Zona: Norte</span><hr style='margin: 5px 0;'>             <b>Assaltos Registrados:</b> 5<br>             <b>Prejuízo Total:</b> <span style='color:red'>R$ 41,201.88</span><br>             <b>Probabilidade Novo Ataque:</b> 99.3%<br><hr style='margin: 5px 0;'>             <b style='color:#2c3e50;'> ANÁLISE DE ROI:</b><br>             Custo Base Segurança: R$ 50,000.00<br>             Risco Financeiro: R$ 8,184.85<br><br>             <b style='color:#f39c12'> MONITORAR (Custo maior que o Risco Projetado)</b>         </div>         </div>`)[0];
+                popup_3437163a77850098d5b875cefa66e940.setContent(html_7b911b5f930bc33d48ec40066ea884ef);
+            
+        
+
+        circle_marker_db9f73f35dd4bb6cc9115b4de8d5886f.bindPopup(popup_3437163a77850098d5b875cefa66e940)
+        ;
+
+        
+    
+    
+            circle_marker_db9f73f35dd4bb6cc9115b4de8d5886f.bindTooltip(
+                `<div>
+                     Filial 7468 - Ver ROI
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_07b92516a4d8e70114c38cef0bb8e301 = L.circleMarker(
+                [-23.4835, -46.6184],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_c7fb555b0fbb1dac7cc7826c13c1b0fb = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_6975bca2743afe84d027299a803f1fee = $(`<div id="html_6975bca2743afe84d027299a803f1fee" style="width: 100.0%; height: 100.0%;">         <div style='width:300px; font-family: sans-serif; font-size: 13px;'>             <h4 style='margin:0; color:#2c3e50;'>Filial 7477 - SPA77-Altinopo-SP-EF</h4>             <span style='color: gray; font-size: 11px;'>Zona: Leste</span><hr style='margin: 5px 0;'>             <b>Assaltos Registrados:</b> 1<br>             <b>Prejuízo Total:</b> <span style='color:red'>R$ 0.00</span><br>             <b>Probabilidade Novo Ataque:</b> 63.2%<br><hr style='margin: 5px 0;'>             <b style='color:#2c3e50;'> ANÁLISE DE ROI:</b><br>             Custo Base Segurança: R$ 50,000.00<br>             Risco Financeiro: R$ 0.00<br><br>             <b style='color:#f39c12'> MONITORAR (Custo maior que o Risco Projetado)</b>         </div>         </div>`)[0];
+                popup_c7fb555b0fbb1dac7cc7826c13c1b0fb.setContent(html_6975bca2743afe84d027299a803f1fee);
+            
+        
+
+        circle_marker_07b92516a4d8e70114c38cef0bb8e301.bindPopup(popup_c7fb555b0fbb1dac7cc7826c13c1b0fb)
+        ;
+
+        
+    
+    
+            circle_marker_07b92516a4d8e70114c38cef0bb8e301.bindTooltip(
+                `<div>
+                     Filial 7477 - Ver ROI
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_32c2e9439f8ed5f4b9715805a577f58c = L.circleMarker(
+                [-23.6495, -46.6703],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_311b4263cf7aa2df628fedfc5d780a60 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_b0fe9f447fa9bc16444032e1a2c8c8f2 = $(`<div id="html_b0fe9f447fa9bc16444032e1a2c8c8f2" style="width: 100.0%; height: 100.0%;">         <div style='width:300px; font-family: sans-serif; font-size: 13px;'>             <h4 style='margin:0; color:#2c3e50;'>Filial 7479 - SPA79-VeJoaLuc-SP-EF</h4>             <span style='color: gray; font-size: 11px;'>Zona: Leste</span><hr style='margin: 5px 0;'>             <b>Assaltos Registrados:</b> 2<br>             <b>Prejuízo Total:</b> <span style='color:red'>R$ 29,305.76</span><br>             <b>Probabilidade Novo Ataque:</b> 86.5%<br><hr style='margin: 5px 0;'>             <b style='color:#2c3e50;'> ANÁLISE DE ROI:</b><br>             Custo Base Segurança: R$ 50,000.00<br>             Risco Financeiro: R$ 12,669.83<br><br>             <b style='color:#f39c12'> MONITORAR (Custo maior que o Risco Projetado)</b>         </div>         </div>`)[0];
+                popup_311b4263cf7aa2df628fedfc5d780a60.setContent(html_b0fe9f447fa9bc16444032e1a2c8c8f2);
+            
+        
+
+        circle_marker_32c2e9439f8ed5f4b9715805a577f58c.bindPopup(popup_311b4263cf7aa2df628fedfc5d780a60)
+        ;
+
+        
+    
+    
+            circle_marker_32c2e9439f8ed5f4b9715805a577f58c.bindTooltip(
+                `<div>
+                     Filial 7479 - Ver ROI
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_47b872047476aaccb1e8b08e9c9a82d3 = L.circleMarker(
+                [-23.5858, -46.569],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_34f5010c929610fa0ef3414be860bb5f = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_18e9c53c6b509e7d73af8c67e19601d3 = $(`<div id="html_18e9c53c6b509e7d73af8c67e19601d3" style="width: 100.0%; height: 100.0%;">         <div style='width:300px; font-family: sans-serif; font-size: 13px;'>             <h4 style='margin:0; color:#2c3e50;'>Filial 7488 - SPA82-FcoFalco-SP-EF</h4>             <span style='color: gray; font-size: 11px;'>Zona: Sul</span><hr style='margin: 5px 0;'>             <b>Assaltos Registrados:</b> 6<br>             <b>Prejuízo Total:</b> <span style='color:red'>R$ 35,803.96</span><br>             <b>Probabilidade Novo Ataque:</b> 99.8%<br><hr style='margin: 5px 0;'>             <b style='color:#2c3e50;'> ANÁLISE DE ROI:</b><br>             Custo Base Segurança: R$ 50,000.00<br>             Risco Financeiro: R$ 5,952.54<br><br>             <b style='color:#f39c12'> MONITORAR (Custo maior que o Risco Projetado)</b>         </div>         </div>`)[0];
+                popup_34f5010c929610fa0ef3414be860bb5f.setContent(html_18e9c53c6b509e7d73af8c67e19601d3);
+            
+        
+
+        circle_marker_47b872047476aaccb1e8b08e9c9a82d3.bindPopup(popup_34f5010c929610fa0ef3414be860bb5f)
+        ;
+
+        
+    
+    
+            circle_marker_47b872047476aaccb1e8b08e9c9a82d3.bindTooltip(
+                `<div>
+                     Filial 7488 - Ver ROI
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_74490ad49e65b2dd5faada98ad1ee7d4 = L.circleMarker(
+                [-23.557, -46.5928],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e74c3c", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_03d881d99f05f62fb13677ed942f8ee8 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_203b20c16ac2f1b3fd108c989922b4d1 = $(`<div id="html_203b20c16ac2f1b3fd108c989922b4d1" style="width: 100.0%; height: 100.0%;">         <div style='width:300px; font-family: sans-serif; font-size: 13px;'>             <h4 style='margin:0; color:#2c3e50;'>Filial 7502 - SPA85-DaMooca-SP-EF</h4>             <span style='color: gray; font-size: 11px;'>Zona: Leste</span><hr style='margin: 5px 0;'>             <b>Assaltos Registrados:</b> 5<br>             <b>Prejuízo Total:</b> <span style='color:red'>R$ 53,027.07</span><br>             <b>Probabilidade Novo Ataque:</b> 99.3%<br><hr style='margin: 5px 0;'>             <b style='color:#2c3e50;'> ANÁLISE DE ROI:</b><br>             Custo Base Segurança: R$ 50,000.00<br>             Risco Financeiro: R$ 10,533.96<br><br>             <b style='color:#f39c12'> MONITORAR (Custo maior que o Risco Projetado)</b>         </div>         </div>`)[0];
+                popup_03d881d99f05f62fb13677ed942f8ee8.setContent(html_203b20c16ac2f1b3fd108c989922b4d1);
+            
+        
+
+        circle_marker_74490ad49e65b2dd5faada98ad1ee7d4.bindPopup(popup_03d881d99f05f62fb13677ed942f8ee8)
+        ;
+
+        
+    
+    
+            circle_marker_74490ad49e65b2dd5faada98ad1ee7d4.bindTooltip(
+                `<div>
+                     Filial 7502 - Ver ROI
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5f21d6d5cbb47ae9aec1bab0444bc93e = L.circleMarker(
+                [-23.537, -46.5753],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e74c3c", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_2ce05da54b90e53538d3dc55ad7df16b = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_582d848e908d2fa43e8ccb0044213b3f = $(`<div id="html_582d848e908d2fa43e8ccb0044213b3f" style="width: 100.0%; height: 100.0%;">         <div style='width:300px; font-family: sans-serif; font-size: 13px;'>             <h4 style='margin:0; color:#2c3e50;'>Filial 7503 - SPA86-PAntDeSa-SP-EF</h4>             <span style='color: gray; font-size: 11px;'>Zona: Leste</span><hr style='margin: 5px 0;'>             <b>Assaltos Registrados:</b> 1<br>             <b>Prejuízo Total:</b> <span style='color:red'>R$ 17,864.71</span><br>             <b>Probabilidade Novo Ataque:</b> 63.2%<br><hr style='margin: 5px 0;'>             <b style='color:#2c3e50;'> ANÁLISE DE ROI:</b><br>             Custo Base Segurança: R$ 50,000.00<br>             Risco Financeiro: R$ 11,292.65<br><br>             <b style='color:#f39c12'> MONITORAR (Custo maior que o Risco Projetado)</b>         </div>         </div>`)[0];
+                popup_2ce05da54b90e53538d3dc55ad7df16b.setContent(html_582d848e908d2fa43e8ccb0044213b3f);
+            
+        
+
+        circle_marker_5f21d6d5cbb47ae9aec1bab0444bc93e.bindPopup(popup_2ce05da54b90e53538d3dc55ad7df16b)
+        ;
+
+        
+    
+    
+            circle_marker_5f21d6d5cbb47ae9aec1bab0444bc93e.bindTooltip(
+                `<div>
+                     Filial 7503 - Ver ROI
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a9fe45745569fdfbb1167ba141a1be25 = L.circleMarker(
+                [-23.5634, -46.591],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e74c3c", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_cc315d13d9831dba14354d757c65de2e = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_ddd0b81df9f59b5e6b39f30480342e08 = $(`<div id="html_ddd0b81df9f59b5e6b39f30480342e08" style="width: 100.0%; height: 100.0%;">         <div style='width:300px; font-family: sans-serif; font-size: 13px;'>             <h4 style='margin:0; color:#2c3e50;'>Filial 7505 - SPA84-DoOrator-SP-EF</h4>             <span style='color: gray; font-size: 11px;'>Zona: Leste</span><hr style='margin: 5px 0;'>             <b>Assaltos Registrados:</b> 3<br>             <b>Prejuízo Total:</b> <span style='color:red'>R$ 29,418.79</span><br>             <b>Probabilidade Novo Ataque:</b> 95.0%<br><hr style='margin: 5px 0;'>             <b style='color:#2c3e50;'> ANÁLISE DE ROI:</b><br>             Custo Base Segurança: R$ 50,000.00<br>             Risco Financeiro: R$ 9,318.04<br><br>             <b style='color:#f39c12'> MONITORAR (Custo maior que o Risco Projetado)</b>         </div>         </div>`)[0];
+                popup_cc315d13d9831dba14354d757c65de2e.setContent(html_ddd0b81df9f59b5e6b39f30480342e08);
+            
+        
+
+        circle_marker_a9fe45745569fdfbb1167ba141a1be25.bindPopup(popup_cc315d13d9831dba14354d757c65de2e)
+        ;
+
+        
+    
+    
+            circle_marker_a9fe45745569fdfbb1167ba141a1be25.bindTooltip(
+                `<div>
+                     Filial 7505 - Ver ROI
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_925985ae3fc728bd341e26064fc50162 = L.circleMarker(
+                [-23.5828, -46.649],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e67e22", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(map_cc349a007788452a842e5bd80615338d);
+        
+    
+        var popup_a88e48f1aceda46fbd703c6738509ce1 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_932b1ed2d388a663affe690bbe763662 = $(`<div id="html_932b1ed2d388a663affe690bbe763662" style="width: 100.0%; height: 100.0%;">         <div style='width:300px; font-family: sans-serif; font-size: 13px;'>             <h4 style='margin:0; color:#2c3e50;'>Filial 7519 - SPA93-DrAmaCar-SP-EF</h4>             <span style='color: gray; font-size: 11px;'>Zona: Sul</span><hr style='margin: 5px 0;'>             <b>Assaltos Registrados:</b> 1<br>             <b>Prejuízo Total:</b> <span style='color:red'>R$ 5,097.37</span><br>             <b>Probabilidade Novo Ataque:</b> 63.2%<br><hr style='margin: 5px 0;'>             <b style='color:#2c3e50;'> ANÁLISE DE ROI:</b><br>             Custo Base Segurança: R$ 50,000.00<br>             Risco Financeiro: R$ 3,222.15<br><br>             <b style='color:#f39c12'> MONITORAR (Custo maior que o Risco Projetado)</b>         </div>         </div>`)[0];
+                popup_a88e48f1aceda46fbd703c6738509ce1.setContent(html_932b1ed2d388a663affe690bbe763662);
+            
+        
+
+        circle_marker_925985ae3fc728bd341e26064fc50162.bindPopup(popup_a88e48f1aceda46fbd703c6738509ce1)
+        ;
+
+        
+    
+    
+            circle_marker_925985ae3fc728bd341e26064fc50162.bindTooltip(
+                `<div>
+                     Filial 7519 - Ver ROI
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+</script>
+</html>
